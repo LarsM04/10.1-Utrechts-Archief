@@ -12,6 +12,9 @@ function controleerTekst(array &$fouten, string $veld, string $waarde, int $max,
 {
     if ($verplicht && $waarde === '') {
         $fouten[$veld] = "Vul $naam in.";
+    } elseif (!mb_check_encoding($waarde, 'UTF-8')) {
+        // Anders weigert MySQL de tekst en krijgt de medewerker een databasefout
+        $fouten[$veld] = ucfirst($naam) . ' bevat tekens die niet kunnen worden opgeslagen.';
     } elseif (mb_strlen($waarde) > $max) {
         $fouten[$veld] = ucfirst($naam) . " mag hooguit $max tekens lang zijn.";
     }
