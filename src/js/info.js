@@ -46,7 +46,11 @@ export function toonPunt(nieuwPunt) {
         document.querySelector('#info-tekst').hidden = !punt.tekst;
         kaartje.classList.toggle('zonder-tekst', !punt.tekst);
         infoKnop.querySelector('.knop-tekst').textContent = `Info: ${punt.titel}`;
-        toonFoto(0);
+        // In het CMS kan een punt (nog) geen afbeelding hebben
+        document.querySelector('.info-foto').hidden = punt.afbeeldingen.length === 0;
+        if (punt.afbeeldingen.length) {
+            toonFoto(0);
+        }
         kaartje.scrollTop = 0;
     }
     openInfo(Boolean(punt));
