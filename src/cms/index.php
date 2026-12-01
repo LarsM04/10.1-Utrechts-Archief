@@ -24,6 +24,7 @@ require __DIR__ . '/../includes/cms-kop.php';
 </div>
 <p>Welkom, <?= e($gebruiker['naam']) ?>. Hier staan alle punten in de volgorde van de film. Wijzigingen zie je in de applicatie zodra die opnieuw laadt.</p>
 
+<div class="tabel-vak" role="region" aria-label="Alle punten" tabindex="0">
 <table class="tabel">
     <caption class="verborgen">Alle punten</caption>
     <thead>
@@ -49,4 +50,5 @@ require __DIR__ . '/../includes/cms-kop.php';
         <?php endforeach; ?>
     </tbody>
 </table>
+</div>
 <?php require __DIR__ . '/../includes/cms-voet.php'; ?>

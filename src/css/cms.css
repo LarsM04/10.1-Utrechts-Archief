@@ -379,3 +379,9 @@ textarea {
     fill: var(--rood);
     stroke: var(--wit);
 }
+
+/* Op een smal scherm scrolt alleen de tabel opzij, niet de hele pagina */
+.tabel-vak {
+    position: relative; /* zodat de verborgen tekst voor schermlezers binnen het vak blijft */
+    overflow-x: auto;
+}
