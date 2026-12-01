@@ -3,7 +3,7 @@ import { openInfo, sluitFoto, toonPunt } from './info.js';
 import { maakKaart } from './kaart.js';
 import { puntOpTijd } from './route.js';
 
-const PUNTEN_URL = 'data/punten.json';
+const PUNTEN_URL = 'api/punten.php';
 const KAART_URL = 'data/kaart.json';
 const SPRONG = 10; // seconden terug of vooruit
 const WACHTTIJD = 90; // seconden zonder aanraking tot de wachtstand

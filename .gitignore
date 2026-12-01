@@ -13,3 +13,7 @@ desktop.ini
 # Instellingen van de editor
 .vscode/
 .idea/
+
+# Het wachtwoord van de database en de afbeeldingen die medewerkers in het CMS uploaden
+src/includes/config.php
+src/uploads/

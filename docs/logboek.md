@@ -7,7 +7,8 @@ Ik werk alleen aan deze opdracht, op dinsdag van 12:15 tot 16:30 (4,25 uur). In 
 | Dinsdag 10 november 2026 | 4,25 | Start opdracht, GitHub-repository en README |
 | Dinsdag 17 november 2026 | 3,75 | Offerte, debriefing, plan van aanpak en technisch ontwerp |
 | Woensdag 25 november 2026 | 4,25 | Schermontwerp, film met meelopende kaart, informatiepunten en wachtstand |
-| **Totaal** | **12,25 van 19** | |
+| Dinsdag 1 december 2026 | 4,25 | CMS met database, inloggen en beheer van de punten |
+| **Totaal** | **16,5 van 19** | |
 
 ## Dinsdag 10 november 2026
 
@@ -52,3 +53,12 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 **Retrospective:** het ontwerp had drie versies nodig, omdat ik de website van het archief niet vooraf goed had bekeken. Volgende keer bekijk ik eerst de huidige stijl en kies ik de indeling voordat ik ga bouwen.
 
 **Volgende keer (1 december):** CMS met database, testen, testrapport, demonstratievideo en presentatie.
+
+## Dinsdag 1 december 2026
+
+- Het CMS gebouwd in PHP. Medewerkers loggen in, zien alle punten in de volgorde van de film en kunnen een punt toevoegen, aanpassen, verbergen of verwijderen. Per punt kunnen ze afbeeldingen toevoegen en de beschrijving, het bijschrift en de bron aanpassen. De plek van een punt kies je door op een kaart te tikken, zodat je geen coördinaten hoeft te weten.
+- De database `oudegracht` gemaakt met de tabellen gebruikers, punten en afbeeldingen, en de punten van het archief erin gezet. Alles staat in `database/tabellen.sql`. De applicatie haalt de punten nu bij `api/punten.php` op in plaats van uit het JSON-bestand.
+- Beveiliging volgens het technisch ontwerp: wachtwoorden als hash, een nieuwe sessie na het inloggen, een CSRF-token in elk formulier, prepared statements, `htmlspecialchars` bij alle tekst, een eigen databasegebruiker zonder extra rechten en bij uploads alleen JPG, PNG of WebP tot 5 MB met een willekeurige naam.
+- De testgevallen 8 tot en met 14 uit het technisch ontwerp getest: allemaal goed. Daarbij ontdekt dat de applicatie vastliep bij een punt zonder afbeelding. Dat kon eerst niet, maar met het CMS wel. Opgelost.
+
+**Afwijkingen van het technisch ontwerp:** er is een tabel afbeeldingen bij gekomen, omdat een punt meer afbeeldingen heeft. De tabel teksten (startuitleg en colofon) heb ik nog niet gebouwd; het CMS beheert alleen de punten. Het bestand met de database heet `database/tabellen.sql` en staat buiten `src`, zodat het niet via de website te downloaden is.

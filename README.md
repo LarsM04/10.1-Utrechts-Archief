@@ -67,19 +67,28 @@ Handige links:
 ```
 README.md         uitleg over het project
 docs/             documenten (debriefing, technisch ontwerp, planning, offerte, testrapport)
+database/
+  tabellen.sql    de database met de tabellen en de punten van het archief
+  maak-gebruiker.php  maakt een medewerker aan die in het CMS mag
 src/              de broncode
   index.html      de startpagina van de webapplicatie
   css/style.css   de opmaak
+  css/cms.css     de opmaak van het CMS
   js/app.js       de film, de knoppen, het startscherm en de wachtstand
   js/info.js      het informatiekaartje met de afbeeldingen
   js/kaart.js     de kaart met de punten en het bootje
   js/route.js     de vaarroute: waar is de boot op welk moment in de film
   js/route.test.js  test van de vaarroute
-  data/           de vormen van de kaart en de punten (de punten tot het CMS er is)
+  js/cms.js       de kaart in het CMS om de plek van een punt te kiezen
+  api/punten.php  de zichtbare punten als JSON voor de webapplicatie
+  cms/            het CMS: inloggen, de lijst met punten en een punt bewerken
+  includes/       databaseverbinding, inlogcontrole en de kop van het CMS
+  data/           de vormen van de kaart
   fonts/          het lettertype Hanken Grotesk
   img/            logo en favicon
   lib/leaflet/    de kaartbibliotheek Leaflet
   media/          de film en de afbeeldingen (staan niet in de repository)
+  uploads/        afbeeldingen die medewerkers in het CMS toevoegen (staan niet in de repository)
 ```
 
 De code houd ik simpel en overzichtelijk. HTML, CSS en JavaScript staan in aparte bestanden.
@@ -87,14 +96,17 @@ De code houd ik simpel en overzichtelijk. HTML, CSS en JavaScript staan in apart
 ## De applicatie bekijken
 
 1. Zet de film van het archief als `oudegracht-1929.mp4` in `src/media` en de afbeeldingen in `src/media/punten`. Ze zijn van het archief en staan daarom niet in de repository.
-2. Zet deze map in de map van een webserver. Ik gebruik Apache in Docker.
-3. Open `http://localhost/10.1-Utrechts-Archief/src/` in de browser. Dubbelklikken op `index.html` werkt niet, omdat de punten met `fetch` worden opgehaald.
+2. Zet deze map in de map van een webserver met PHP en MySQL. Ik gebruik Apache, PHP 8.4 en MySQL in Docker.
+3. Importeer `database/tabellen.sql` in MySQL, bijvoorbeeld met phpMyAdmin. Dat maakt de database `oudegracht` met de punten.
+4. Maak in MySQL een gebruiker die alleen SELECT, INSERT, UPDATE en DELETE mag op `oudegracht`. Kopieer `src/includes/config.voorbeeld.php` naar `config.php` en vul daar de gegevens van die gebruiker in.
+5. Maak een account voor het CMS: `php database/maak-gebruiker.php "Naam" email wachtwoord` (in Docker: `docker exec fpm php /var/www/html/10.1-Utrechts-Archief/database/maak-gebruiker.php ...`).
+6. Open `http://localhost/10.1-Utrechts-Archief/src/` voor de applicatie en `http://localhost/10.1-Utrechts-Archief/src/cms/` voor het CMS. Dubbelklikken op `index.html` werkt niet, omdat de punten uit de database komen.
 
 De test van de vaarroute draai je met `node src/js/route.test.js`. De applicatie zelf gebruikt geen Node.js.
 
 ## Bronnen
 
-- Teksten en afbeeldingen bij de punten: Het Utrechts Archief, uit het bestand 'Bronmateriaal en info'. De nummers van de afbeeldingen staan in `src/data/punten.json`.
+- Teksten en afbeeldingen bij de punten: Het Utrechts Archief, uit het bestand 'Bronmateriaal en info'. De nummers van de afbeeldingen staan bij de bron in `database/tabellen.sql`.
 - Kaart: [OpenStreetMap](https://www.openstreetmap.org/copyright), met [Leaflet](https://leafletjs.com/) (BSD-2-licentie). De vormen op de kaart staan in `src/data/kaart.json` en vallen onder de ODbL.
 - Lettertype: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) (SIL Open Font License).
 

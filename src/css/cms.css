@@ -1,0 +1,381 @@
+/* ==========================================
+   CMS van Ontmoet de Oudegracht
+   Dezelfde kleuren en letter als de applicatie, maar rustig en voor een laptop
+   ========================================== */
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url("../fonts/hanken-grotesk.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --rood: #d72f19;
+    --rood-donker: #b02412;
+    --blauw: #455cc7;
+    --groen: #247065;
+    --tekst: #333333;
+    --grijs: #f6f6f6;
+    --grijs-midden: #e1e1e1;
+    --grijs-donker: #595959;
+    --wit: #ffffff;
+    --rond: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 400 1.0625rem/1.5 "Hanken Grotesk", Arial, Helvetica, sans-serif;
+    color: var(--tekst);
+    background-color: var(--grijs);
+}
+
+h1,
+h2 {
+    line-height: 1.2;
+}
+
+a {
+    color: var(--blauw);
+}
+
+:focus-visible {
+    outline: 0.2rem solid var(--tekst);
+    outline-offset: 0.15rem;
+}
+
+.verborgen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.naar-inhoud {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--wit);
+}
+
+.naar-inhoud:focus {
+    top: 1rem;
+}
+
+/* Kop met logo en menu */
+.kop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: 0 2rem 0 0;
+    background-color: var(--wit);
+    border-bottom: 0.25rem solid var(--rood);
+}
+
+/* Het logo is wit, dus in een rood vlak zoals in de applicatie */
+.logo {
+    width: 4.5rem;
+    padding: 0.4rem;
+    background-color: var(--rood);
+}
+
+.kop-naam {
+    margin: 0;
+    font-weight: 700;
+}
+
+.kop nav {
+    margin-left: auto;
+}
+
+.kop ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link-knop {
+    padding: 0;
+    border: 0;
+    font: inherit;
+    color: var(--blauw);
+    text-decoration: underline;
+    background: none;
+    cursor: pointer;
+}
+
+.inhoud {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 4rem;
+}
+
+.smal {
+    max-width: 26rem;
+}
+
+.titel-rij {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* Knoppen */
+.knop {
+    display: inline-block;
+    min-height: 3rem;
+    padding: 0.7rem 1.5rem;
+    border: 0;
+    border-radius: 99rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--wit);
+    text-decoration: none;
+    background-color: var(--rood);
+    cursor: pointer;
+}
+
+.knop:hover {
+    background-color: var(--rood-donker);
+}
+
+.knop-gevaar {
+    color: var(--rood-donker);
+    background-color: var(--wit);
+    box-shadow: inset 0 0 0 0.15rem var(--rood-donker);
+}
+
+.knop-gevaar:hover {
+    color: var(--wit);
+}
+
+/* Meldingen */
+.melding {
+    padding: 1rem 1.25rem;
+    border-left: 0.4rem solid var(--groen);
+    background-color: var(--wit);
+}
+
+.fout-blok {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 0.4rem solid var(--rood);
+    background-color: var(--wit);
+}
+
+.fout-blok h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.fout-blok ul {
+    margin-bottom: 0;
+}
+
+.fout {
+    margin: 0.35rem 0 0;
+    font-weight: 700;
+    color: var(--rood-donker);
+}
+
+.fout::before {
+    content: "Fout: ";
+}
+
+/* Tabel met punten */
+.tabel {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--wit);
+}
+
+.tabel th,
+.tabel td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--grijs-midden);
+    text-align: left;
+}
+
+.tabel thead th {
+    border-bottom: 0.15rem solid var(--tekst);
+}
+
+.verborgen-label {
+    font-weight: 700;
+    color: var(--rood-donker);
+}
+
+/* Formulieren */
+.formulier {
+    display: grid;
+    gap: 1.5rem;
+}
+
+fieldset {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 0;
+    border-radius: var(--rond);
+    background-color: var(--wit);
+}
+
+legend {
+    float: left; /* zo staat de legend binnen het witte vlak */
+    width: 100%;
+    padding: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.veld {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.veld-kort {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.veld-kort input {
+    max-width: 14rem;
+}
+
+label,
+.label {
+    margin: 0;
+    font-weight: 700;
+}
+
+.hulp {
+    margin: 0;
+    color: var(--grijs-donker);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 0.75rem;
+    border: 0.1rem solid var(--grijs-donker);
+    border-radius: 0.4rem;
+    font: inherit;
+    color: inherit;
+}
+
+[aria-invalid="true"] {
+    border-color: var(--rood-donker);
+    border-width: 0.2rem;
+}
+
+.vinkje {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.vinkje input {
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--rood);
+}
+
+.naast-elkaar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.afbeelding {
+    grid-template-columns: 12rem 1fr;
+    align-items: start;
+}
+
+.afbeelding legend {
+    grid-column: 1 / -1;
+}
+
+.afbeelding > div {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.voorbeeld {
+    width: 100%;
+    border-radius: 0.4rem;
+}
+
+@media (max-width: 40rem) {
+    .afbeelding {
+        grid-template-columns: 1fr;
+    }
+}
+
+.verwijder-blok {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--grijs-midden);
+}
+
+/* Kaart om de plek te kiezen, met de kleuren van de applicatie */
+.kaart {
+    height: 22rem;
+    border-radius: 0.4rem;
+    background-color: #f2efe9;
+    cursor: crosshair;
+}
+
+.kaart-gebouw {
+    fill: #e9e6e1;
+    stroke: #e9e6e1;
+}
+
+.kaart-water {
+    fill: #cdd5f6;
+    stroke: none;
+}
+
+.kaart-groen {
+    fill: #cfe3df;
+    stroke: none;
+}
+
+.kaart-brug {
+    fill: #ffffff;
+    stroke: #c9c4bb;
+}
+
+.kaart-bijzonder {
+    fill: var(--groen);
+    stroke: #ffffff;
+}
+
+.kaart-route {
+    stroke: var(--blauw);
+    stroke-dasharray: 2 8;
+}
+
+.kaart-plek {
+    fill: var(--rood);
+    stroke: var(--wit);
+}
