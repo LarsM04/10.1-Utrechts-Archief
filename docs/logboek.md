@@ -61,4 +61,7 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 - Beveiliging volgens het technisch ontwerp: wachtwoorden als hash, een nieuwe sessie na het inloggen, een CSRF-token in elk formulier, prepared statements, `htmlspecialchars` bij alle tekst, een eigen databasegebruiker zonder extra rechten en bij uploads alleen JPG, PNG of WebP tot 5 MB met een willekeurige naam.
 - De testgevallen 8 tot en met 14 uit het technisch ontwerp getest: allemaal goed. Daarbij ontdekt dat de applicatie vastliep bij een punt zonder afbeelding. Dat kon eerst niet, maar met het CMS wel. Opgelost.
 
+- Alle 16 testgevallen uit het technisch ontwerp uitgevoerd, plus de checklist van Notion: rare tekens en quotes in de formulieren, schermformaten van telefoon tot 4K, het toetsenbord, de console en Axe op zeven schermen (0 problemen). De resultaten staan in het [testrapport](testrapport.md).
+- Twee fouten gevonden en opgelost: tekst die geen geldige UTF-8 is gaf een databasefout in het CMS, en de lijst met punten was op een telefoon te breed.
+
 **Afwijkingen van het technisch ontwerp:** er is een tabel afbeeldingen bij gekomen, omdat een punt meer afbeeldingen heeft. De tabel teksten (startuitleg en colofon) heb ik nog niet gebouwd; het CMS beheert alleen de punten. Het bestand met de database heet `database/tabellen.sql` en staat buiten `src`, zodat het niet via de website te downloaden is.

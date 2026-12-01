@@ -9,7 +9,7 @@ In deze map staan de documenten die bij het project horen.
 | Schermontwerp | Klaar: [schermontwerp.md](schermontwerp.md) |
 | Plan van aanpak en planning | Klaar: [plan-van-aanpak.pdf](plan-van-aanpak.pdf) ([Word](plan-van-aanpak.docx)) |
 | Offerte | Klaar: [offerte.pdf](offerte.pdf) ([Word](offerte.docx)) |
-| Testrapport | Nog maken |
+| Testrapport | Klaar: [testrapport.md](testrapport.md) |
 
 De taken per sprint staan op het [takenbord in GitHub Projects](https://github.com/users/LarsM04/projects/1).
 
