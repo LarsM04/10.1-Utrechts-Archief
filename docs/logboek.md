@@ -8,7 +8,7 @@ Ik werk alleen aan deze opdracht, op dinsdag van 12:15 tot 16:30 (4,25 uur). In 
 | Dinsdag 17 november 2026 | 3,75 | Offerte, debriefing, plan van aanpak en technisch ontwerp |
 | Woensdag 25 november 2026 | 4,25 | Schermontwerp, film met meelopende kaart, informatiepunten en wachtstand |
 | Dinsdag 1 december 2026 | 4,25 | CMS met database, inloggen en beheer van de punten |
-| Donderdag 17 december 2026 | 1 | Geluid, Engels, CMS uitgebreid, testlijst en technisch ontwerp 1.1 |
+| Donderdag 17 december 2026 | 1 | Geluid, Engels, CMS uitgebreid, testlijst, technisch ontwerp 1.1 en demonstratievideo |
 | **Totaal** | **17,5 van 19** | |
 
 ## Dinsdag 10 november 2026
@@ -83,9 +83,10 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 - Deze onderdelen getest op een kopie met een eigen database. Door de taalknop paste de kop niet meer op kleine schermen. Dat heb ik opgelost met een compactere kop. Ook het verwijderen van een medewerker getest: de punten die diegene aanpaste blijven bewaard.
 - De testlijst van school nagelopen: Chrome naast Edge, links, afbeeldingen, laadtijd en de W3-validator (een deel van de pagina's). Security headers toegevoegd in `src/.htaccess`. Bij het testen bleek dat de eerste versie kleine ingebouwde plaatjes blokkeerde; dat is opgelost.
 - Het takenbord bijgewerkt met deadlines.
+- De [demonstratievideo](https://github.com/LarsM04/10.1-Utrechts-Archief/releases/tag/demovideo) gemaakt van 3:41. Hij laat de applicatie, het CMS en mijn keuzes zien. Het CMS is opgenomen op een kopie met een verzonnen medewerker, zodat er geen echte gegevens in beeld komen.
 
-**Review:** alle eisen en de wensen geluid en taalkeuze zijn gebouwd en getest. Het CMS beheert nu ook de teksten, de vertalingen en de medewerkers. Alleen de demonstratievideo moet nog.
+**Review:** alle eisen en de wensen geluid en taalkeuze zijn gebouwd en getest. Het CMS beheert nu ook de teksten, de vertalingen en de medewerkers. Ook de demonstratievideo is klaar.
 
 **Retrospective:** twee keer paste er na een nieuwe knop iets niet meer op een kleiner scherm: eerst de tijdlijn, daarna de kop. Volgende keer kijk ik meteen na het toevoegen van een knop naar alle schermformaten.
 
-**Volgende keer:** de demonstratievideo opnemen van de applicatie en het CMS, en alles inleveren.
+**Volgende keer:** alles inleveren.
