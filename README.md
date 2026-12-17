@@ -4,9 +4,16 @@ Schoolproject voor Het Utrechts Archief (HUA), module 6.1 van de opleiding Webde
 
 In maart 2027 opent Het Utrechts Archief de tijdelijke tentoonstelling **Ontmoet de Oudegracht**, omdat de Oudegracht in 2027 900 jaar bestaat. Voor deze tentoonstelling maak ik een interactieve webapplicatie rond een filmopname uit 1929. De film is gemaakt vanaf een varende boot op de Oudegracht, van de Gaardbrug tot de Bezembrug.
 
-## Maker
+## Team
 
-- Lars
+Teamnaam: **LarsM.dev**. Ik werk alleen, dus ik heb alle rollen zelf:
+
+| Rol | Wie | Wat |
+| --- | --- | --- |
+| Product owner | Lars | Bepaalt welke taken het belangrijkst zijn, op basis van de eisen van de opdrachtgever |
+| SCRUM-master | Lars | Bewaakt de planning, het [takenbord](https://github.com/users/LarsM04/projects/1) en het [logboek](docs/logboek.md) |
+| Developer | Lars | Ontwerp, webapplicatie, CMS, database en testen |
+| Opdrachtgever | Ellen Blom, Het Utrechts Archief | Levert de film en het bronmateriaal en beoordeelt het eindproduct |
 
 ## De opdracht
 
@@ -30,7 +37,7 @@ De opdrachtgever is Ellen Blom, educator bij Het Utrechts Archief. De doelgroep 
 ### Wensen (geen must)
 
 - Een taal kunnen kiezen.
-- Geluiden (geen muziek).
+- Geluiden (geen muziek). Gebouwd: tijdens de vaartocht klinkt water.
 - Een quiz of game.
 - Google Maps in 3D.
 
@@ -105,6 +112,17 @@ De code houd ik simpel en overzichtelijk. HTML, CSS en JavaScript staan in apart
 6. Open `http://localhost/10.1-Utrechts-Archief/src/` voor de applicatie en `http://localhost/10.1-Utrechts-Archief/src/cms/` voor het CMS. Dubbelklikken op `index.html` werkt niet, omdat de punten uit de database komen.
 
 De test van de vaarroute draai je met `node src/js/route.test.js`. De applicatie zelf gebruikt geen Node.js.
+
+## Het CMS gebruiken
+
+Voor medewerkers van het archief. Wijzigingen zie je in de applicatie zodra die opnieuw laadt.
+
+- **Inloggen:** ga naar `/src/cms/` en log in met je e-mailadres en wachtwoord.
+- **Punt aanpassen:** kies bij Punten voor Bewerken, verander de tekst en klik onderaan op Opslaan.
+- **Punt toevoegen:** klik op Nieuw punt. Vul de titel en de tijd in de film in en tik op de kaart om de plek te kiezen.
+- **Afbeelding toevoegen:** kies onderaan het punt een JPG, PNG of WebP van hooguit 5 MB. Vul ook de beschrijving in voor wie de afbeelding niet kan zien.
+- **Punt tijdelijk weghalen:** haal het vinkje bij Zichtbaar in de applicatie weg. Verwijderen kan ook, maar dat is niet terug te draaien.
+- **Startscherm en colofon:** deze teksten pas je aan bij Teksten.
 
 ## Bronnen
 
