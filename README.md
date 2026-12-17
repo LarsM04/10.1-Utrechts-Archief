@@ -68,7 +68,7 @@ Handige links:
 README.md         uitleg over het project
 docs/             documenten (debriefing, technisch ontwerp, planning, offerte, testrapport)
 database/
-  tabellen.sql    de database met de tabellen en de punten van het archief
+  tabellen.sql    de database met de tabellen, de punten van het archief en de vaste teksten
   maak-gebruiker.php  maakt een medewerker aan die in het CMS mag
 src/              de broncode
   index.html      de startpagina van de webapplicatie
@@ -81,8 +81,10 @@ src/              de broncode
   js/route.test.js  test van de vaarroute
   js/cms.js       de kaart in het CMS om de plek van een punt te kiezen
   api/punten.php  de zichtbare punten als JSON voor de webapplicatie
-  cms/            het CMS: inloggen, de lijst met punten en een punt bewerken
-  includes/       databaseverbinding, inlogcontrole en de kop van het CMS
+  api/teksten.php de teksten van het startscherm en het colofon als JSON
+  audio/          het geluid van het water
+  cms/            het CMS: inloggen, de punten en de teksten beheren
+  includes/       databaseverbinding, inlogcontrole, formulierhulp en de kop van het CMS
   data/           de vormen van de kaart
   fonts/          het lettertype Hanken Grotesk
   img/            logo en favicon
@@ -108,6 +110,7 @@ De test van de vaarroute draai je met `node src/js/route.test.js`. De applicatie
 
 - Teksten en afbeeldingen bij de punten: Het Utrechts Archief, uit het bestand 'Bronmateriaal en info'. De nummers van de afbeeldingen staan bij de bron in `database/tabellen.sql`.
 - Kaart: [OpenStreetMap](https://www.openstreetmap.org/copyright), met [Leaflet](https://leafletjs.com/) (BSD-2-licentie). De vormen op de kaart staan in `src/data/kaart.json` en vallen onder de ODbL.
+- Geluid van het water: zelf gemaakt met de computer, geen opname uit 1929. Een echte opname gebruiken kan door `src/audio/water.mp3` te vervangen.
 - Lettertype: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) (SIL Open Font License).
 
 ## Planning

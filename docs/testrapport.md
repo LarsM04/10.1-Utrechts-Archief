@@ -5,7 +5,7 @@
 | Project | Interactieve webapplicatie 'Ontmoet de Oudegracht' met CMS |
 | Klant | Het Utrechts Archief |
 | Maker | Lars, LarsM.dev |
-| Testdatum | Dinsdag 1 december 2026 |
+| Testdatum | Dinsdag 1 december 2026, aangevuld op donderdag 17 december 2026 (hoofdstuk 9) |
 | Versie | Commit op `main` van 1 december 2026 |
 
 ## 1. Inleiding
@@ -38,7 +38,7 @@ In dit rapport staat hoe ik de webapplicatie en het CMS heb getest, wat eruit kw
 | 13 | `' OR 1=1 --` als e-mailadres invullen | Inloggen mislukt; geen databasefout. | Dezelfde algemene foutmelding als bij een fout wachtwoord, geen databasefout. | Goed |
 | 14 | Een PDF uploaden als afbeelding | Foutmelding: alleen JPG, PNG of WebP. | De melding "Kies een afbeelding in JPG, PNG of WebP." verschijnt, ook als de PDF de naam `.jpg` heeft. Een echte JPG wordt opgeslagen met een willekeurige naam. | Goed |
 | 15 | Scherm staand of smal maken | De video en de kaart staan onder elkaar; niets valt buiten beeld. | Zie de tabel in hoofdstuk 4. In de applicatie gaat alles goed. In het CMS was de lijst met punten op een telefoon te breed; dat heb ik opgelost. | Goed na verbetering |
-| 16 | Lighthouse en Axe DevTools | Toegankelijkheid minimaal 90 en geen ernstige fouten. | Axe vindt op zeven schermen van de applicatie en het CMS 0 problemen (zie hoofdstuk 5). Lighthouse heb ik niet apart gedraaid. | Goed |
+| 16 | Lighthouse en Axe DevTools | Toegankelijkheid minimaal 90 en geen ernstige fouten. | Axe vindt op zeven schermen van de applicatie en het CMS 0 problemen (zie hoofdstuk 5). Lighthouse geeft 100 voor toegankelijkheid (zie hoofdstuk 9). | Goed |
 
 ## 4. Schermformaten
 
@@ -114,7 +114,6 @@ Na elke verbetering heb ik de test opnieuw gedaan.
 
 ## 7. Wat nog niet getest is
 
-- **Lighthouse:** niet apart gedraaid. Het onderdeel toegankelijkheid van Lighthouse gebruikt dezelfde regels van Axe, die geen problemen vonden. Lighthouse kan nog in Edge via DevTools voor de scores op snelheid en SEO.
 - **Andere browsers:** Firefox en Safari heb ik nog niet getest, alleen Chromium.
 - **Echte apparaten:** het touchscreen van school, een iPhone en een Android-telefoon. Ik heb de schermformaten en touch alleen nagebootst in de browser.
 - **Screenreader:** nog niet met NVDA getest.
@@ -125,5 +124,35 @@ Na elke verbetering heb ik de test opnieuw gedaan.
 - **Voor de oplevering:** het testaccount verwijderen en een account maken voor de medewerkers van het archief. Op de echte server `display_errors` uitzetten, zodat een fout nooit een pad of databasemelding laat zien.
 - **Inlogpogingen beperken:** na een aantal foute wachtwoorden even wachten, zodat niemand een wachtwoord kan raden door het heel vaak te proberen.
 - **Afbeeldingen kleiner maken:** de foto's zijn 300 tot 460 kB. Als WebP worden ze ongeveer de helft kleiner, wat helpt als het digibord een trage verbinding heeft.
-- **Startuitleg en colofon in het CMS:** in het technisch ontwerp staat dat medewerkers ook deze teksten kunnen aanpassen. Dat is nog niet gebouwd en staat als taak op het takenbord.
 - **Volgorde van de afbeeldingen:** in het CMS kun je de volgorde nog niet veranderen. Nu komt een nieuwe afbeelding altijd achteraan.
+
+## 9. Aanvulling van 17 december 2026
+
+Na 1 december zijn er twee onderdelen bij gekomen: het geluid van water en het beheer van de teksten in het CMS. Die heb ik getest in Edge, op dezelfde lokale server.
+
+### Geluid
+
+| Test | Verwacht | Resultaat |
+| --- | --- | --- |
+| Startscherm en wachtstand | Geen geluid | Goed |
+| Vaartocht starten | Het water klinkt, ook bij een tweede bezoeker | Goed |
+| Film op pauze of afgelopen | Het geluid stopt, en gaat bij Afspelen weer verder | Goed |
+| Geluidsknop met een tik en met Enter | Geluid gaat uit en weer aan, het icoon verandert mee | Goed |
+
+### Teksten in het CMS
+
+| Test | Verwacht | Resultaat |
+| --- | --- | --- |
+| `cms/teksten.php` openen zonder inloggen | Doorgestuurd naar de inlogpagina | Goed |
+| Lege titel en een uitleg van 501 tekens | Twee foutmeldingen, de focus springt ernaartoe | Goed |
+| Titel met `<script>`, quotes en rare tekens | Letterlijk te zien op het startscherm, geen pop-up | Goed |
+| Een nieuwe regel in het colofon | Ook in de applicatie een nieuwe regel | Goed |
+| Formulier zonder CSRF-token | Geweigerd met foutcode 400 | Goed |
+| De teksten kunnen niet worden geladen | De standaardteksten blijven staan | Goed |
+| Een punt opslaan | Werkt nog zoals eerst | Goed |
+
+### Schermformaten, Axe en Lighthouse
+
+- **Schermformaten:** getest op 3840 × 2160, 1920 × 1080, 1366 × 768, 1280 × 800, 1024 × 768, 960 × 540, 768 × 1024 en 375 × 812. Op 1024 × 768 drukte de nieuwe geluidsknop de tijdlijn weg. Op een liggende tablet en een laptop staat de tijdlijn nu op een eigen regel (`src/css/style.css`). Daarna was alles goed.
+- **Axe:** 0 problemen in de applicatie met de film en op de pagina Teksten, met en zonder foutmeldingen.
+- **Lighthouse (desktop):** snelheid 97, toegankelijkheid 100, best practices 100 en SEO 100.
