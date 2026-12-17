@@ -8,8 +8,8 @@ Ik werk alleen aan deze opdracht, op dinsdag van 12:15 tot 16:30 (4,25 uur). In 
 | Dinsdag 17 november 2026 | 3,75 | Offerte, debriefing, plan van aanpak en technisch ontwerp |
 | Woensdag 25 november 2026 | 4,25 | Schermontwerp, film met meelopende kaart, informatiepunten en wachtstand |
 | Dinsdag 1 december 2026 | 4,25 | CMS met database, inloggen en beheer van de punten |
-| Donderdag 17 december 2026 | 0,75 | Geluid, Engels, CMS uitgebreid, testen en technisch ontwerp 1.1 |
-| **Totaal** | **17,25 van 19** | |
+| Donderdag 17 december 2026 | 1 | Geluid, Engels, CMS uitgebreid, testlijst en technisch ontwerp 1.1 |
+| **Totaal** | **17,5 van 19** | |
 
 ## Dinsdag 10 november 2026
 
@@ -67,6 +67,10 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 
 **Afwijkingen van het technisch ontwerp:** er is een tabel afbeeldingen bij gekomen, omdat een punt meer afbeeldingen heeft. De tabel teksten (startuitleg en colofon) heb ik nog niet gebouwd; het CMS beheert alleen de punten. Het bestand met de database heet `database/tabellen.sql` en staat buiten `src`, zodat het niet via de website te downloaden is.
 
+**Review (opgeschreven op 17 december):** het CMS werkt en het testrapport is klaar. De demonstratievideo en het beheer van de vaste teksten zijn niet afgekomen.
+
+**Retrospective (opgeschreven op 17 december):** door te testen met rare invoer en op een telefoon vond ik fouten die ik bij gewoon gebruik niet zag. Dat doe ik voortaan bij elk nieuw onderdeel. De review vergat ik deze dag op te schrijven; dat hoort bij het afsluiten van de dag.
+
 ## Donderdag 17 december 2026
 
 - Geluid van water toegevoegd, met een knop om het aan en uit te zetten. Het klinkt alleen tijdens de vaartocht en niet in de wachtstand. In het colofon staat dat het geluid later is toegevoegd, omdat de film zelf stil is.
@@ -77,3 +81,11 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 - De applicatie kan nu ook in het Engels, een wens van de opdrachtgever. De vertaling van de punten, afbeeldingen en vaste teksten staat in de database en is aan te passen in het CMS.
 - Het CMS uitgebreid: afbeeldingen in een andere volgorde zetten, medewerkers toevoegen en verwijderen en je eigen wachtwoord veranderen. Na vijf foute wachtwoorden moet je een kwartier wachten.
 - Deze onderdelen getest op een kopie met een eigen database. Door de taalknop paste de kop niet meer op kleine schermen. Dat heb ik opgelost met een compactere kop.
+- De testlijst van school nagelopen: Chrome naast Edge, links, afbeeldingen, laadtijd en de W3-validator (een deel van de pagina's). Security headers toegevoegd in `src/.htaccess`. Bij het testen bleek dat de eerste versie kleine ingebouwde plaatjes blokkeerde; dat is opgelost.
+- Het takenbord bijgewerkt met deadlines.
+
+**Review:** alle eisen en de wensen geluid en taalkeuze zijn gebouwd en getest. Het CMS beheert nu ook de teksten, de vertalingen en de medewerkers. Alleen de demonstratievideo moet nog.
+
+**Retrospective:** twee keer paste er na een nieuwe knop iets niet meer op een kleiner scherm: eerst de tijdlijn, daarna de kop. Volgende keer kijk ik meteen na het toevoegen van een knop naar alle schermformaten.
+
+**Volgende keer:** de demonstratievideo opnemen van de applicatie en het CMS, en alles inleveren.

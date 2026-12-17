@@ -114,10 +114,11 @@ Na elke verbetering heb ik de test opnieuw gedaan.
 
 ## 7. Wat nog niet getest is
 
-- **Andere browsers:** Firefox en Safari heb ik nog niet getest, alleen Chromium.
+- **Andere browsers:** Firefox en Safari heb ik nog niet getest, alleen Chrome en Edge.
 - **Echte apparaten:** het touchscreen van school, een iPhone en een Android-telefoon. Ik heb de schermformaten en touch alleen nagebootst in de browser.
 - **Screenreader:** nog niet met NVDA getest.
 - **Online:** de applicatie staat nog niet op een echte server.
+- **Gebruikerstest:** deze stond in mijn plan van aanpak, maar hoefde voor deze opdracht niet.
 
 ## 8. Verbetervoorstellen
 
@@ -186,3 +187,18 @@ Ik heb de punten, de kaart, de film en het geluid om de beurt laten mislukken. B
 - **Schermformaten:** getest op 3840 × 2160, 1920 × 1080, 1366 × 768, 1280 × 800, 1024 × 768, 960 × 540, 768 × 1024 en 375 × 812. Op 1024 × 768 drukte de nieuwe geluidsknop de tijdlijn weg. Op een liggende tablet en een laptop staat de tijdlijn nu op een eigen regel (`src/css/style.css`). Daarna was alles goed. De taalknop paste eerst niet in de kop op telefoons, tablets en kleine laptops. Daar is de kop nu compacter. Ik heb dat nagemeten op 24 formaten in beide talen, ook rond de grenzen van de media queries.
 - **Axe:** 0 problemen in de applicatie in beide talen en in het CMS bij inloggen, een punt, Teksten en Medewerkers, met en zonder foutmeldingen.
 - **Lighthouse (desktop):** snelheid 97, toegankelijkheid 100, best practices 100 en SEO 100.
+
+### De rest van de testlijst van school
+
+| Punt | Resultaat |
+| --- | --- |
+| W3-validator | 0 fouten in de HTML van de applicatie en van de CMS-pagina's Inloggen, Punten en Medewerkers (met foutmeldingen). Daarna weigerde de validator meer aanvragen. De pagina's Punt bewerken en Teksten en de twee CSS-bestanden zijn daarom nog niet gecontroleerd. |
+| Security headers | Toegevoegd in `src/.htaccess`: Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy en, alleen met https, Strict-Transport-Security. Getest op een kopie waar Apache `.htaccess` toestaat: de headers worden meegestuurd en alles werkt nog. Een cijfer van securityheaders.com kan pas als de applicatie online staat. |
+| Chrome en Edge op Windows | Engels, de schermformaten en het CMS getest in beide browsers: goed. Het geluid is alleen in Edge getest. |
+| Links | Alle links in het menu en op de pagina's van het CMS openen een bestaande pagina. De applicatie zelf heeft geen links naar andere pagina's. |
+| Afbeeldingen | Alle 17 laden en hebben een beschrijving in het Nederlands en Engels. |
+| Laadtijd onder 4 seconden | 0,3 seconden op de lokale server. |
+| Console en 404's | Geen meldingen. |
+| SEO | Title, description en favicon staan erin; Lighthouse geeft 100. |
+| Privacy en cookies | De applicatie bewaart niets bij de bezoeker. Het CMS bewaart van foute inlogpogingen het e-mailadres en de tijd. Pogingen van langer dan een kwartier geleden worden bij de volgende inlogpoging verwijderd. |
+| Mappen bekijken | `uploads/` openen geeft foutcode 403, dus niemand ziet een lijst met bestanden. Ook dit werkt alleen als Apache `.htaccess` toestaat. |
