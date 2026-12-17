@@ -36,7 +36,7 @@ De opdrachtgever is Ellen Blom, educator bij Het Utrechts Archief. De doelgroep 
 
 ### Wensen (geen must)
 
-- Een taal kunnen kiezen.
+- Een taal kunnen kiezen. Gebouwd: Nederlands en Engels.
 - Geluiden (geen muziek). Gebouwd: tijdens de vaartocht klinkt water.
 - Een quiz of game.
 - Google Maps in 3D.
@@ -86,11 +86,12 @@ src/              de broncode
   js/kaart.js     de kaart met de punten en het bootje
   js/route.js     de vaarroute: waar is de boot op welk moment in de film
   js/route.test.js  test van de vaarroute
-  js/cms.js       de kaart in het CMS om de plek van een punt te kiezen
+  js/taal.js      Nederlands of Engels, met alle vaste woorden
+  js/cms.js       het CMS: de plek van een punt kiezen en afbeeldingen verschuiven
   api/punten.php  de zichtbare punten als JSON voor de webapplicatie
   api/teksten.php de teksten van het startscherm en het colofon als JSON
   audio/          het geluid van het water
-  cms/            het CMS: inloggen, de punten en de teksten beheren
+  cms/            het CMS: inloggen en de punten, teksten en medewerkers beheren
   includes/       databaseverbinding, inlogcontrole, formulierhulp en de kop van het CMS
   data/           de vormen van de kaart
   fonts/          het lettertype Hanken Grotesk
@@ -121,8 +122,11 @@ Voor medewerkers van het archief. Wijzigingen zie je in de applicatie zodra die 
 - **Punt aanpassen:** kies bij Punten voor Bewerken, verander de tekst en klik onderaan op Opslaan.
 - **Punt toevoegen:** klik op Nieuw punt. Vul de titel en de tijd in de film in en tik op de kaart om de plek te kiezen.
 - **Afbeelding toevoegen:** kies onderaan het punt een JPG, PNG of WebP van hooguit 5 MB. Vul ook de beschrijving in voor wie de afbeelding niet kan zien.
+- **Volgorde van afbeeldingen:** klik bij een afbeelding op Eerder tonen of Later tonen en daarna onderaan op Opslaan.
 - **Punt tijdelijk weghalen:** haal het vinkje bij Zichtbaar in de applicatie weg. Verwijderen kan ook, maar dat is niet terug te draaien.
 - **Startscherm en colofon:** deze teksten pas je aan bij Teksten.
+- **Engels:** klik bij een tekst op Engelse vertaling om die in te vullen. Laat je hem leeg, dan ziet de bezoeker de Nederlandse tekst. Pas je de Nederlandse tekst aan, pas dan ook de Engelse aan.
+- **Medewerkers:** hier voeg je een collega toe, verwijder je een account en verander je je eigen wachtwoord. Na vijf foute wachtwoorden kun je een kwartier niet inloggen.
 
 ## Bronnen
 

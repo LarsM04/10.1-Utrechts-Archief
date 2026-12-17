@@ -122,13 +122,13 @@ Na elke verbetering heb ik de test opnieuw gedaan.
 ## 8. Verbetervoorstellen
 
 - **Voor de oplevering:** het testaccount verwijderen en een account maken voor de medewerkers van het archief. Op de echte server `display_errors` uitzetten, zodat een fout nooit een pad of databasemelding laat zien.
-- **Inlogpogingen beperken:** na een aantal foute wachtwoorden even wachten, zodat niemand een wachtwoord kan raden door het heel vaak te proberen.
+- **Inlogpogingen beperken (gedaan op 17 december, zie hoofdstuk 9):** na een aantal foute wachtwoorden even wachten, zodat niemand een wachtwoord kan raden door het heel vaak te proberen.
 - **Afbeeldingen kleiner maken:** de foto's zijn 300 tot 460 kB. Als WebP worden ze ongeveer de helft kleiner, wat helpt als het digibord een trage verbinding heeft.
-- **Volgorde van de afbeeldingen:** in het CMS kun je de volgorde nog niet veranderen. Nu komt een nieuwe afbeelding altijd achteraan.
+- **Volgorde van de afbeeldingen (gedaan op 17 december, zie hoofdstuk 9):** in het CMS kun je de volgorde nog niet veranderen. Nu komt een nieuwe afbeelding altijd achteraan.
 
 ## 9. Aanvulling van 17 december 2026
 
-Na 1 december zijn er twee onderdelen bij gekomen: het geluid van water en het beheer van de teksten in het CMS. Ze staan als testgeval 17 en 18 in het technisch ontwerp (versie 1.1). Ik heb ze getest in Edge, op dezelfde lokale server.
+Na 1 december zijn er onderdelen bij gekomen: het geluid van water, Engels, en in het CMS het beheer van de teksten, de volgorde van de afbeeldingen, de medewerkers en een rem op inlogpogingen. Ze staan als testgeval 17 tot en met 22 in het technisch ontwerp (versie 1.1). Ik heb ze getest in Edge, op dezelfde lokale server.
 
 ### Geluid
 
@@ -151,12 +151,38 @@ Na 1 december zijn er twee onderdelen bij gekomen: het geluid van water en het b
 | De teksten kunnen niet worden geladen | De standaardteksten blijven staan | Goed |
 | Een punt opslaan | Werkt nog zoals eerst | Goed |
 
+### Engels
+
+| Test | Verwacht | Resultaat |
+| --- | --- | --- |
+| English op het startscherm en EN in de kop, met een tik en met Enter | Alle teksten, namen op de kaart en labels voor schermlezers zijn Engels | Goed |
+| Terug naar het Nederlands | Precies dezelfde tekst als aan het begin | Goed |
+| Van taal wisselen bij een open informatiekaartje | Het kaartje wisselt mee en de film loopt door | Goed |
+| Wachtstand | De volgende bezoeker begint weer in het Nederlands | Goed |
+| Een vertaling leeg laten in het CMS | De Nederlandse tekst staat er, met de juiste taal voor schermlezers | Goed |
+
+### Afbeeldingen, medewerkers en inloggen in het CMS
+
+Dit heb ik getest op een kopie met een eigen database, zodat de echte gegevens niet veranderden.
+
+| Test | Verwacht | Resultaat |
+| --- | --- | --- |
+| Afbeelding twee plekken later zetten met het toetsenbord en opslaan | De nieuwe volgorde staat in de database en in de applicatie | Goed |
+| Vijf keer een fout wachtwoord, daarna het goede | Inloggen kan niet; een ander e-mailadres werkt nog wel | Goed |
+| Inloggen na een kwartier (tijd in de database verzet) | Inloggen werkt weer | Goed |
+| Medewerker toevoegen: leeg formulier en een dubbel e-mailadres | Duidelijke foutmeldingen, er wordt niets opgeslagen | Goed |
+| Medewerker toevoegen en daarmee inloggen | Werkt | Goed |
+| Medewerker verwijderen | Er komt eerst een vraag; bij annuleren gebeurt niets. Bij jezelf staat geen knop | Goed, het echt verwijderen is nog niet getest |
+| Eigen wachtwoord veranderen | Alleen met het juiste huidige wachtwoord; het oude werkt daarna niet meer | Goed |
+| Ingelogd blijven met een account dat niet meer bestaat | Terug naar de inlogpagina | Goed |
+| Formulieren zonder CSRF-token | Geweigerd met foutcode 400 | Goed |
+
 ### Als er iets niet laadt
 
 Ik heb de punten, de kaart, de film en het geluid om de beurt laten mislukken. Bij de punten, de kaart en de film krijgt de bezoeker een melding, en de rest van de applicatie blijft werken. Zonder geluid speelt de film gewoon af.
 
 ### Schermformaten, Axe en Lighthouse
 
-- **Schermformaten:** getest op 3840 × 2160, 1920 × 1080, 1366 × 768, 1280 × 800, 1024 × 768, 960 × 540, 768 × 1024 en 375 × 812. Op 1024 × 768 drukte de nieuwe geluidsknop de tijdlijn weg. Op een liggende tablet en een laptop staat de tijdlijn nu op een eigen regel (`src/css/style.css`). Daarna was alles goed.
-- **Axe:** 0 problemen in de applicatie met de film en op de pagina Teksten, met en zonder foutmeldingen.
+- **Schermformaten:** getest op 3840 × 2160, 1920 × 1080, 1366 × 768, 1280 × 800, 1024 × 768, 960 × 540, 768 × 1024 en 375 × 812. Op 1024 × 768 drukte de nieuwe geluidsknop de tijdlijn weg. Op een liggende tablet en een laptop staat de tijdlijn nu op een eigen regel (`src/css/style.css`). Daarna was alles goed. De taalknop paste eerst niet in de kop op telefoons, tablets en kleine laptops. Daar is de kop nu compacter. Ik heb dat nagemeten op 24 formaten in beide talen, ook rond de grenzen van de media queries.
+- **Axe:** 0 problemen in de applicatie in beide talen en in het CMS bij inloggen, een punt, Teksten en Medewerkers, met en zonder foutmeldingen.
 - **Lighthouse (desktop):** snelheid 97, toegankelijkheid 100, best practices 100 en SEO 100.

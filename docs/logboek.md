@@ -8,8 +8,8 @@ Ik werk alleen aan deze opdracht, op dinsdag van 12:15 tot 16:30 (4,25 uur). In 
 | Dinsdag 17 november 2026 | 3,75 | Offerte, debriefing, plan van aanpak en technisch ontwerp |
 | Woensdag 25 november 2026 | 4,25 | Schermontwerp, film met meelopende kaart, informatiepunten en wachtstand |
 | Dinsdag 1 december 2026 | 4,25 | CMS met database, inloggen en beheer van de punten |
-| Donderdag 17 december 2026 | 0,5 | Geluid, teksten beheren in het CMS, testen en technisch ontwerp 1.1 |
-| **Totaal** | **17 van 19** | |
+| Donderdag 17 december 2026 | 0,75 | Geluid, Engels, CMS uitgebreid, testen en technisch ontwerp 1.1 |
+| **Totaal** | **17,25 van 19** | |
 
 ## Dinsdag 10 november 2026
 
@@ -74,3 +74,6 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 - Getest in Edge op acht schermformaten, met Axe en met Lighthouse. Door de nieuwe knop was er op een liggende tablet geen plek meer voor de tijdlijn. Die staat daar nu op een eigen regel. De resultaten staan in het [testrapport](testrapport.md).
 - Het [technisch ontwerp](technisch-ontwerp.pdf) bijgewerkt naar versie 1.1, zodat het klopt met wat er is gebouwd. De diagrammen zijn opnieuw getekend en er staan stukken in over performance en toegankelijkheid.
 - In de README het team, de rollen en een korte uitleg van het CMS gezet.
+- De applicatie kan nu ook in het Engels, een wens van de opdrachtgever. De vertaling van de punten, afbeeldingen en vaste teksten staat in de database en is aan te passen in het CMS.
+- Het CMS uitgebreid: afbeeldingen in een andere volgorde zetten, medewerkers toevoegen en verwijderen en je eigen wachtwoord veranderen. Na vijf foute wachtwoorden moet je een kwartier wachten.
+- Deze onderdelen getest op een kopie met een eigen database. Door de taalknop paste de kop niet meer op kleine schermen. Dat heb ik opgelost met een compactere kop.
