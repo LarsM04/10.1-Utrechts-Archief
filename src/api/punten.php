@@ -4,8 +4,8 @@ require __DIR__ . '/../includes/db.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
-$punten = $db->query('SELECT id, nummer, titel, tekst, tijd, lat, lng FROM punten WHERE zichtbaar = 1 ORDER BY tijd')->fetchAll();
-$afbeeldingen = $db->query('SELECT punt_id, bestand, alt, bijschrift, bron FROM afbeeldingen ORDER BY volgorde, id')->fetchAll();
+$punten = $db->query('SELECT id, nummer, titel, titel_en, tekst, tekst_en, tijd, lat, lng FROM punten WHERE zichtbaar = 1 ORDER BY tijd')->fetchAll();
+$afbeeldingen = $db->query('SELECT punt_id, bestand, alt, alt_en, bijschrift, bijschrift_en, bron FROM afbeeldingen ORDER BY volgorde, id')->fetchAll();
 
 foreach ($punten as &$punt) {
     // DECIMAL komt als tekst uit MySQL, de kaart en de film willen getallen

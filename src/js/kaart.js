@@ -1,6 +1,7 @@
 // De kaart met de vaarroute, de punten en het bootje. Leaflet staat in lib/leaflet.
 // De vormen op de kaart staan in data/kaart.json en krijgen hun kleur in de CSS.
 import { ROUTE, plekOpTijd } from './route.js';
+import { cmsTekst, woord, zetCmsTekst } from './taal.js';
 
 // Verder uitgezoomd dan dit vallen de punten over elkaar heen
 const KLEINSTE_ZOOM = 16.7;
@@ -31,6 +32,10 @@ function tekenVormen(kaart, vormen) {
     }).addTo(kaart);
 }
 
+function puntLabel(punt) {
+    return `${punt.nummer} ${cmsTekst(punt, 'titel')}, ${woord('vaar hierheen')}`;
+}
+
 // De bruggen (1, 2, 3) staan rechts van het water en de plekken ertussen (1a, 1b) links.
 // Zo vallen punten die dicht bij elkaar liggen niet over elkaar.
 function maakPunt(punt, bijKiezen) {
@@ -38,7 +43,7 @@ function maakPunt(punt, bijKiezen) {
 
     const naam = document.createElement('span');
     naam.className = 'punt-naam';
-    naam.textContent = punt.titel;
+    zetCmsTekst(naam, punt, 'titel');
 
     const inhoud = document.createElement('span');
     inhoud.append(punt.nummer, ' ', naam);
@@ -49,7 +54,7 @@ function maakPunt(punt, bijKiezen) {
     marker.on('click', () => bijKiezen(punt));
     marker.on('add', () => {
         const knop = marker.getElement();
-        knop.ariaLabel = `${punt.nummer} ${punt.titel}, vaar hierheen`;
+        knop.ariaLabel = puntLabel(punt);
         // Leaflet laat een punt niet met het toetsenbord bedienen
         knop.addEventListener('keydown', (toets) => {
             if (toets.key === 'Enter' || toets.key === ' ') {
@@ -123,6 +128,15 @@ export function maakKaart(element, vormen, punten, bijKiezen) {
             boot.getElement().classList.add('vaart');
             setTimeout(() => boot.getElement().classList.remove('vaart'), 800);
             volgenVanaf = 0;
+        },
+
+        // Zet de namen van de punten in de gekozen taal
+        vertaal() {
+            markers.forEach((marker, i) => {
+                const knop = marker.getElement();
+                knop.ariaLabel = puntLabel(punten[i]);
+                zetCmsTekst(knop.querySelector('.punt-naam'), punten[i], 'titel');
+            });
         },
 
         // Geeft het punt waar de boot nu is een andere kleur

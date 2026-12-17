@@ -120,6 +120,12 @@ h2 {
     box-shadow: var(--schaduw);
 }
 
+.taal-kort {
+    flex: none;
+    width: 3.25rem;
+    padding: 0;
+}
+
 .knop-stil:active,
 .knop-wit:active {
     background-color: var(--grijs-midden);
@@ -621,9 +627,18 @@ h2 {
     background: none;
 }
 
-.startscherm .kop-logo {
+.start-kop {
+    display: flex;
     flex: none;
-    align-self: flex-start;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.start-kop .knop {
+    margin: 1.5rem;
+}
+
+.startscherm .kop-logo {
     width: 8rem;
     padding: 0.9rem;
 }
@@ -788,7 +803,7 @@ p[data-tekst] {
 }
 
 /* Tijdens de wachtstand zijn de knoppen niet nodig */
-body:has(.wachtstand[open]) :is(.bediening > *, #colofon-knop, #info-sluiten, .foto-knop .icoon) {
+body:has(.wachtstand[open]) :is(.bediening > *, .kop .knop, #info-sluiten, .foto-knop .icoon) {
     visibility: hidden;
 }
 
@@ -1022,6 +1037,36 @@ body:has(.wachtstand[open]) .foto-kiezer {
 
     .zonder-tekst .info-foto {
         display: flex;
+    }
+}
+
+/* Telefoon, tablet of laptop: een compacte kop, zodat beide knoppen erin passen */
+@media (max-width: 30rem), (min-width: 60rem) and (max-width: 100rem) {
+    .kop {
+        gap: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    .kop-titel {
+        font-size: 1.1rem;
+    }
+
+    .kop .knop .icoon {
+        display: none;
+    }
+
+    #colofon-knop {
+        padding-inline: 0.8rem;
+    }
+}
+
+@media (max-width: 30rem) {
+    .kop .kop-logo {
+        width: 4rem;
+    }
+
+    .kop-titel {
+        font-size: 1rem;
     }
 }
 

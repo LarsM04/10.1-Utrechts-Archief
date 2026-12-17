@@ -2,6 +2,7 @@
 import { openInfo, sluitFoto, toonPunt } from './info.js';
 import { maakKaart } from './kaart.js';
 import { puntOpTijd } from './route.js';
+import { cmsTekst, isEngels, woord, zetCmsTekst, zetTaal } from './taal.js';
 
 const PUNTEN_URL = 'api/punten.php';
 const TEKSTEN_URL = 'api/teksten.php';
@@ -22,6 +23,7 @@ const colofon = document.querySelector('#colofon');
 const wachtstand = document.querySelector('#wachtstand');
 
 let punten = [];
+let teksten = {};
 let kaart;
 let huidigPunt;
 let geluidAan = true;
@@ -49,7 +51,7 @@ function wisselSpelen() {
 
 function toonSpeelKnop() {
     speelKnop.classList.toggle('speelt', !film.paused);
-    speelKnop.querySelector('.knop-tekst').textContent = film.paused ? 'Afspelen' : 'Pauze';
+    speelKnop.querySelector('.knop-tekst').textContent = woord(film.paused ? 'Afspelen' : 'Pauze');
 }
 
 // Het water klinkt alleen tijdens de vaartocht. Op de achtergrond (dan herhaalt de film) is het stil.
@@ -68,7 +70,7 @@ function wisselGeluid() {
 }
 
 function tijdInWoorden(tijd) {
-    return `${Math.floor(tijd / 60)} minuten en ${Math.floor(tijd % 60)} seconden`;
+    return `${Math.floor(tijd / 60)} ${woord('minuten en')} ${Math.floor(tijd % 60)} ${woord('seconden')}`;
 }
 
 function tijdInCijfers(tijd) {
@@ -76,7 +78,7 @@ function tijdInCijfers(tijd) {
 }
 
 function toonFout(tekst) {
-    melding.textContent = tekst;
+    melding.textContent = woord(tekst);
     melding.hidden = false;
 }
 
@@ -98,7 +100,7 @@ function werkBij() {
             kaart.zetActief(punt);
             toonPunt(punt);
         }
-        tijdlijn.ariaValueText = tijdInWoorden(tijd) + (punt ? `, bij ${punt.titel}` : '');
+        tijdlijn.ariaValueText = tijdInWoorden(tijd) + (punt ? `, ${woord('bij')} ${cmsTekst(punt, 'titel')}` : '');
     }
     requestAnimationFrame(werkBij);
 }
@@ -124,6 +126,9 @@ function koppelKnoppen() {
         film.currentTime = tijdlijn.value;
     });
 
+    document.querySelectorAll('[data-taal]').forEach((knop) => {
+        knop.addEventListener('click', () => kiesTaal(isEngels() ? 'nl' : 'en'));
+    });
     document.querySelector('#colofon-knop').addEventListener('click', () => colofon.showModal());
 }
 
@@ -146,11 +151,32 @@ async function haalJson(url, foutTekst) {
 }
 
 // De teksten uit het CMS. Lukt het laden niet, dan blijven de teksten uit de HTML staan.
-async function vulTeksten() {
-    const teksten = await haalJson(TEKSTEN_URL);
-
+function vulTeksten() {
     document.querySelectorAll('[data-tekst]').forEach((element) => {
-        element.textContent = teksten[element.dataset.tekst] ?? element.textContent;
+        const tekst = teksten[element.dataset.tekst] ?? { tekst: element.textContent };
+        zetCmsTekst(element, tekst, 'tekst');
+    });
+}
+
+// --- Taal ---
+
+function kiesTaal(taal) {
+    zetTaal(taal);
+    vulTeksten();
+    kaart.vertaal();
+    toonPunt(huidigPunt);
+    vorigeTijd = -1; // werkt ook de tijd voor schermlezers bij
+
+    // De knoppen noemen de andere taal, in die taal
+    const [andere, naam] = isEngels() ? ['nl', 'Nederlands'] : ['en', 'English'];
+    document.querySelectorAll('[data-taal]').forEach((knop) => {
+        knop.lang = andere;
+        if (knop.classList.contains('taal-kort')) {
+            knop.textContent = andere.toUpperCase();
+            knop.ariaLabel = `${andere.toUpperCase()}, ${naam}`;
+        } else {
+            knop.textContent = naam;
+        }
     });
 }
 
@@ -167,6 +193,7 @@ function speelOpAchtergrond() {
 
 function toonStartscherm() {
     startscherm.showModal();
+    startscherm.scrollTop = 0; // op een telefoon scrolt de focus anders voorbij de taalknop
     speelOpAchtergrond();
 }
 
@@ -184,6 +211,7 @@ function begin() {
 // --- Wachtstand ---
 
 function startWachtstand() {
+    kiesTaal('nl'); // de volgende bezoeker begint weer in het Nederlands
     wachtstand.showModal();
     startscherm.close();
     colofon.close();
@@ -222,7 +250,8 @@ async function start() {
     startscherm.addEventListener('close', begin);
     wachtstand.addEventListener('close', toonStartscherm);
 
-    await vulTeksten();
+    teksten = await haalJson(TEKSTEN_URL);
+    vulTeksten();
     punten = await haalJson(PUNTEN_URL, 'De informatie bij de punten kan niet worden geladen.');
     punten.sort((a, b) => a.tijd - b.tijd);
     const vormen = await haalJson(KAART_URL, 'De kaart kan niet worden geladen.');

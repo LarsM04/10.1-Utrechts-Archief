@@ -1,5 +1,7 @@
 // Het informatiekaartje bij een punt, met de afbeeldingen uit het archief
 
+import { cmsTekst, isEngels, woord, zetCmsTekst } from './taal.js';
+
 const kaartje = document.querySelector('#info-kaartje');
 const infoKnop = document.querySelector('#info-knop');
 const sluitKnop = document.querySelector('#info-sluiten');
@@ -23,13 +25,15 @@ function toonFoto(nummer) {
 
     fotos.forEach((foto) => {
         foto.src = afbeelding.bestand;
-        foto.alt = afbeelding.alt;
+        foto.alt = cmsTekst(afbeelding, 'alt');
+        foto.lang = isEngels() && afbeelding.alt_en ? 'en' : 'nl';
     });
     bijschriften.forEach((bijschrift) => {
-        bijschrift.textContent = `${afbeelding.bijschrift} Bron: ${afbeelding.bron}`;
+        zetCmsTekst(bijschrift, afbeelding, 'bijschrift');
+        bijschrift.append(` ${woord('Bron')}: ${afbeelding.bron}`);
     });
     tellers.forEach((teller) => {
-        teller.textContent = `${fotoNummer + 1} van ${aantal}`;
+        teller.textContent = `${fotoNummer + 1} ${woord('van')} ${aantal}`;
     });
     kiezers.forEach((kiezer) => {
         kiezer.hidden = aantal < 2;
@@ -41,11 +45,11 @@ export function toonPunt(nieuwPunt) {
     punt = nieuwPunt;
 
     if (punt) {
-        document.querySelector('#info-titel').textContent = punt.titel;
-        document.querySelector('#info-tekst').textContent = punt.tekst;
+        zetCmsTekst(document.querySelector('#info-titel'), punt, 'titel');
+        zetCmsTekst(document.querySelector('#info-tekst'), punt, 'tekst');
         document.querySelector('#info-tekst').hidden = !punt.tekst;
         kaartje.classList.toggle('zonder-tekst', !punt.tekst);
-        infoKnop.querySelector('.knop-tekst').textContent = `Info: ${punt.titel}`;
+        infoKnop.querySelector('.knop-tekst').textContent = `Info: ${cmsTekst(punt, 'titel')}`;
         // In het CMS kan een punt (nog) geen afbeelding hebben
         document.querySelector('.info-foto').hidden = punt.afbeeldingen.length === 0;
         if (punt.afbeeldingen.length) {
