@@ -8,8 +8,8 @@ Ik werk alleen aan deze opdracht, op dinsdag van 12:15 tot 16:30 (4,25 uur). In 
 | Dinsdag 17 november 2026 | 3,75 | Offerte, debriefing, plan van aanpak en technisch ontwerp |
 | Woensdag 25 november 2026 | 4,25 | Schermontwerp, film met meelopende kaart, informatiepunten en wachtstand |
 | Dinsdag 1 december 2026 | 4,25 | CMS met database, inloggen en beheer van de punten |
-| Donderdag 17 december 2026 | 0,25 | Geluid, teksten beheren in het CMS en extra testen |
-| **Totaal** | **16,75 van 19** | |
+| Donderdag 17 december 2026 | 0,5 | Geluid, teksten beheren in het CMS, testen en technisch ontwerp 1.1 |
+| **Totaal** | **17 van 19** | |
 
 ## Dinsdag 10 november 2026
 
@@ -72,3 +72,5 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 - Geluid van water toegevoegd, met een knop om het aan en uit te zetten. Het klinkt alleen tijdens de vaartocht en niet in de wachtstand. In het colofon staat dat het geluid later is toegevoegd, omdat de film zelf stil is.
 - De tabel teksten gemaakt en een pagina Teksten in het CMS. Medewerkers passen daar de uitleg op het startscherm en het colofon aan. Daarmee is ook dit deel van het technisch ontwerp gebouwd.
 - Getest in Edge op acht schermformaten, met Axe en met Lighthouse. Door de nieuwe knop was er op een liggende tablet geen plek meer voor de tijdlijn. Die staat daar nu op een eigen regel. De resultaten staan in het [testrapport](testrapport.md).
+- Het [technisch ontwerp](technisch-ontwerp.pdf) bijgewerkt naar versie 1.1, zodat het klopt met wat er is gebouwd. De diagrammen zijn opnieuw getekend en er staan stukken in over performance en toegankelijkheid.
+- In de README het team, de rollen en een korte uitleg van het CMS gezet.

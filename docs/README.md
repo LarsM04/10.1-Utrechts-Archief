@@ -5,11 +5,12 @@ In deze map staan de documenten die bij het project horen.
 | Document | Status |
 | --- | --- |
 | Debriefing | Klaar: [debriefing.pdf](debriefing.pdf) ([Word](debriefing.docx)) |
-| Technisch ontwerp | Klaar: [technisch-ontwerp.pdf](technisch-ontwerp.pdf) ([Word](technisch-ontwerp.docx)) |
+| Technisch ontwerp (versie 1.1) | Klaar: [technisch-ontwerp.pdf](technisch-ontwerp.pdf) ([Word](technisch-ontwerp.docx)) |
 | Schermontwerp | Klaar: [schermontwerp.md](schermontwerp.md) |
 | Plan van aanpak en planning | Klaar: [plan-van-aanpak.pdf](plan-van-aanpak.pdf) ([Word](plan-van-aanpak.docx)) |
 | Offerte | Klaar: [offerte.pdf](offerte.pdf) ([Word](offerte.docx)) |
 | Testrapport | Klaar: [testrapport.md](testrapport.md) |
+| Demonstratievideo | Volgt nog |
 
 De taken per sprint staan op het [takenbord in GitHub Projects](https://github.com/users/LarsM04/projects/1).
 

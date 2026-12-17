@@ -128,7 +128,7 @@ Na elke verbetering heb ik de test opnieuw gedaan.
 
 ## 9. Aanvulling van 17 december 2026
 
-Na 1 december zijn er twee onderdelen bij gekomen: het geluid van water en het beheer van de teksten in het CMS. Die heb ik getest in Edge, op dezelfde lokale server.
+Na 1 december zijn er twee onderdelen bij gekomen: het geluid van water en het beheer van de teksten in het CMS. Ze staan als testgeval 17 en 18 in het technisch ontwerp (versie 1.1). Ik heb ze getest in Edge, op dezelfde lokale server.
 
 ### Geluid
 
@@ -150,6 +150,10 @@ Na 1 december zijn er twee onderdelen bij gekomen: het geluid van water en het b
 | Formulier zonder CSRF-token | Geweigerd met foutcode 400 | Goed |
 | De teksten kunnen niet worden geladen | De standaardteksten blijven staan | Goed |
 | Een punt opslaan | Werkt nog zoals eerst | Goed |
+
+### Als er iets niet laadt
+
+Ik heb de punten, de kaart, de film en het geluid om de beurt laten mislukken. Bij de punten, de kaart en de film krijgt de bezoeker een melding, en de rest van de applicatie blijft werken. Zonder geluid speelt de film gewoon af.
 
 ### Schermformaten, Axe en Lighthouse
 
