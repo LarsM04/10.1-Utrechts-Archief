@@ -156,6 +156,11 @@ h2 {
     display: block;
 }
 
+#geluid-knop[aria-pressed="true"] .geluid-uit,
+#geluid-knop[aria-pressed="false"] .geluid-aan {
+    display: none;
+}
+
 .knop-tekstlink {
     flex: none;
     gap: 0.3em;
@@ -682,6 +687,11 @@ body:has(.startscherm[open]) :is(.kop, .info-vak, .bediening, .kaart-vak) {
     font-size: 1.25rem;
 }
 
+/* Een nieuwe regel in het CMS is ook hier een nieuwe regel */
+p[data-tekst] {
+    white-space: pre-line;
+}
+
 /* Foto groot */
 .foto-venster {
     max-width: 94vw;
@@ -971,6 +981,22 @@ body:has(.wachtstand[open]) .foto-kiezer {
     .info-kaartje {
         grid-template-columns: 9rem minmax(0, 1fr);
         max-height: 54vh;
+    }
+}
+
+/* Tablet of laptop: de tijdlijn krijgt een eigen regel, anders blijft er te weinig van over */
+@media (min-width: 60rem) and (max-width: 90rem) and (min-height: 40rem) and (orientation: landscape) {
+    :root {
+        --balk: 8.5rem;
+    }
+
+    .bediening {
+        flex-wrap: wrap;
+        align-content: center;
+    }
+
+    .tijdlijn-vak {
+        flex: 1 0 70%;
     }
 }
 

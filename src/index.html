@@ -27,6 +27,7 @@
             <div class="film-beeld">
                 <video id="film" src="media/oudegracht-1929.mp4" muted playsinline preload="auto" aria-label="Film van de Oudegracht" aria-describedby="film-uitleg"></video>
             </div>
+            <audio id="geluid" src="audio/water.mp3" loop preload="auto"></audio>
             <p class="alleen-voorlezen" id="film-uitleg">
                 Stille film uit 1929, gemaakt vanaf een boot op de Oudegracht. In beeld staat eerst de titel: Een vaart
                 door de Utrechtsche grachten met de daarlangs gelegen typische werven. De boot vaart onder de
@@ -47,6 +48,10 @@
                 <button class="knop knop-stil" id="vooruit-knop" type="button">
                     Vooruit
                     <svg class="icoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg>
+                </button>
+                <button class="knop knop-stil" id="geluid-knop" type="button" aria-pressed="true">
+                    <svg class="icoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="geluid-aan" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="geluid-uit" d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+                    Geluid
                 </button>
                 <div class="tijdlijn-vak">
                     <div class="tijdlijn-punten" id="tijdlijn-punten" aria-hidden="true"></div>
@@ -103,8 +108,8 @@
         <img class="kop-logo" src="img/logo-hua.svg" alt="Het Utrechts Archief" width="121" height="120">
         <div class="start-inhoud">
             <p class="streepjes" aria-hidden="true">//////////</p>
-            <h2 id="start-titel">Vaar mee over de Oudegracht van 1929</h2>
-            <p class="start-tekst">Tussen de Gaardbrug en de Bezembrug ligt een bijzonder stuk van de Utrechtse Oudegracht. Je vindt er historische bruggen, oude handelshuizen, werfkelders en sporen van het middeleeuwse handelsleven. Een aantal plekken worden tijdens het boottochtje uitgelicht.</p>
+            <h2 id="start-titel" data-tekst="start_titel">Vaar mee over de Oudegracht van 1929</h2>
+            <p class="start-tekst" data-tekst="start_tekst">Tussen de Gaardbrug en de Bezembrug ligt een bijzonder stuk van de Utrechtse Oudegracht. Je vindt er historische bruggen, oude handelshuizen, werfkelders en sporen van het middeleeuwse handelsleven. Een aantal plekken worden tijdens het boottochtje uitgelicht.</p>
             <ol class="stappen">
                 <li>
                     <svg class="icoon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
@@ -162,11 +167,11 @@
         </div>
         <div class="colofon-inhoud">
             <h3>Het Utrechts Archief</h3>
-            <p>Het Utrechts Archief is het geheugen van de stad en de provincie Utrecht. Het bewaart documenten, foto's, kaarten en films over de geschiedenis van Utrecht, voor iedereen. Bezoekadres: Hamburgerstraat 28, Utrecht.</p>
+            <p data-tekst="colofon_archief">Het Utrechts Archief is het geheugen van de stad en de provincie Utrecht. Het bewaart documenten, foto's, kaarten en films over de geschiedenis van Utrecht, voor iedereen. Bezoekadres: Hamburgerstraat 28, Utrecht.</p>
             <h3>Deze applicatie</h3>
-            <p>Deze applicatie hoort bij de tentoonstelling Ontmoet de Oudegracht. In 2027 bestaat de Oudegracht 900 jaar. De film uit 1929 is gemaakt door Polygoon. De film, de teksten en de afbeeldingen komen van Het Utrechts Archief. De vormen op de kaart zijn van OpenStreetMap (openstreetmap.org/copyright).</p>
+            <p data-tekst="colofon_applicatie">Deze applicatie hoort bij de tentoonstelling Ontmoet de Oudegracht. In 2027 bestaat de Oudegracht 900 jaar. De film uit 1929 is gemaakt door Polygoon. De film, de teksten en de afbeeldingen komen van Het Utrechts Archief. De film is stil, het geluid van het water is later toegevoegd. De vormen op de kaart zijn van OpenStreetMap (openstreetmap.org/copyright).</p>
             <h3>Gemaakt door</h3>
-            <p>Lars (LarsM.dev), student Webdevelopment aan het Grafisch Lyceum Utrecht.</p>
+            <p data-tekst="colofon_maker">Lars (LarsM.dev), student Webdevelopment aan het Grafisch Lyceum Utrecht.</p>
             <form method="dialog">
                 <button class="knop knop-start" type="submit" autofocus>Sluiten</button>
             </form>

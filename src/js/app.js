@@ -4,12 +4,15 @@ import { maakKaart } from './kaart.js';
 import { puntOpTijd } from './route.js';
 
 const PUNTEN_URL = 'api/punten.php';
+const TEKSTEN_URL = 'api/teksten.php';
 const KAART_URL = 'data/kaart.json';
 const SPRONG = 10; // seconden terug of vooruit
 const WACHTTIJD = 90; // seconden zonder aanraking tot de wachtstand
 
 const film = document.querySelector('#film');
 const melding = document.querySelector('#melding');
+const geluid = document.querySelector('#geluid');
+const geluidKnop = document.querySelector('#geluid-knop');
 const speelKnop = document.querySelector('#speel-knop');
 const tijdlijn = document.querySelector('#tijdlijn');
 const tijdTekst = document.querySelector('#tijd');
@@ -21,6 +24,7 @@ const wachtstand = document.querySelector('#wachtstand');
 let punten = [];
 let kaart;
 let huidigPunt;
+let geluidAan = true;
 let vorigeTijd = -1;
 let laatsteActie = Date.now();
 
@@ -46,6 +50,21 @@ function wisselSpelen() {
 function toonSpeelKnop() {
     speelKnop.classList.toggle('speelt', !film.paused);
     speelKnop.querySelector('.knop-tekst').textContent = film.paused ? 'Afspelen' : 'Pauze';
+}
+
+// Het water klinkt alleen tijdens de vaartocht. Op de achtergrond (dan herhaalt de film) is het stil.
+function werkGeluidBij() {
+    geluidKnop.ariaPressed = String(geluidAan);
+    if (geluidAan && !film.paused && !film.loop) {
+        geluid.play().catch(() => {}); // zonder geluid werkt de applicatie gewoon door
+    } else {
+        geluid.pause();
+    }
+}
+
+function wisselGeluid() {
+    geluidAan = !geluidAan;
+    werkGeluidBij();
 }
 
 function tijdInWoorden(tijd) {
@@ -100,6 +119,7 @@ function koppelKnoppen() {
     document.querySelector('#vooruit-knop').addEventListener('click', () => vaarNaar(film.currentTime + SPRONG));
     speelKnop.addEventListener('click', wisselSpelen);
     film.addEventListener('click', wisselSpelen);
+    geluidKnop.addEventListener('click', wisselGeluid);
     tijdlijn.addEventListener('input', () => {
         film.currentTime = tijdlijn.value;
     });
@@ -118,9 +138,20 @@ async function haalJson(url, foutTekst) {
         return await antwoord.json();
     } catch (fout) {
         console.error(fout);
-        toonFout(foutTekst);
+        if (foutTekst) {
+            toonFout(foutTekst);
+        }
         return [];
     }
+}
+
+// De teksten uit het CMS. Lukt het laden niet, dan blijven de teksten uit de HTML staan.
+async function vulTeksten() {
+    const teksten = await haalJson(TEKSTEN_URL);
+
+    document.querySelectorAll('[data-tekst]').forEach((element) => {
+        element.textContent = teksten[element.dataset.tekst] ?? element.textContent;
+    });
 }
 
 // Op de achtergrond speelt de film steeds opnieuw, behalve als de bezoeker weinig beweging wil
@@ -131,6 +162,7 @@ function speelOpAchtergrond() {
     } else {
         speel();
     }
+    werkGeluidBij();
 }
 
 function toonStartscherm() {
@@ -146,6 +178,7 @@ function begin() {
     film.loop = false;
     vaarNaar(0);
     speel();
+    werkGeluidBij();
 }
 
 // --- Wachtstand ---
@@ -180,6 +213,8 @@ function onthoudActie() {
 async function start() {
     film.addEventListener('play', toonSpeelKnop);
     film.addEventListener('pause', toonSpeelKnop);
+    film.addEventListener('play', werkGeluidBij);
+    film.addEventListener('pause', werkGeluidBij);
     film.addEventListener('error', () => toonFout('De film kan niet worden geladen.'));
     if (film.error) {
         toonFout('De film kan niet worden geladen.');
@@ -187,6 +222,7 @@ async function start() {
     startscherm.addEventListener('close', begin);
     wachtstand.addEventListener('close', toonStartscherm);
 
+    await vulTeksten();
     punten = await haalJson(PUNTEN_URL, 'De informatie bij de punten kan niet worden geladen.');
     punten.sort((a, b) => a.tijd - b.tijd);
     const vormen = await haalJson(KAART_URL, 'De kaart kan niet worden geladen.');
