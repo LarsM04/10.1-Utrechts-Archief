@@ -24,6 +24,7 @@ $melding = pakMelding();
                 <ul>
                     <li><a href="index.php">Punten</a></li>
                     <li><a href="teksten.php">Teksten</a></li>
+                    <li><a href="medewerkers.php">Medewerkers</a></li>
                     <li><a href="../" target="_blank">Applicatie bekijken<span class="verborgen"> (opent in een nieuw tabblad)</span></a></li>
                     <li>
                         <form action="uitloggen.php" method="post">

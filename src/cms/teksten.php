@@ -2,7 +2,7 @@
 // De teksten van het startscherm en het colofon aanpassen
 require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/formulier.php';
-$gebruiker = verplichtIngelogd();
+$gebruiker = verplichtIngelogd($db);
 
 // Per groep: sleutel in de database => [label, maximale lengte, aantal regels]
 const GROEPEN = [
@@ -17,7 +17,7 @@ const GROEPEN = [
     ],
 ];
 
-$teksten = $db->query('SELECT sleutel, tekst FROM teksten')->fetchAll(PDO::FETCH_KEY_PAIR);
+$teksten = $db->query('SELECT sleutel, tekst, tekst_en FROM teksten')->fetchAll(PDO::FETCH_UNIQUE);
 $fouten = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -26,17 +26,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach (GROEPEN as $velden) {
         foreach ($velden as $sleutel => [$label, $max]) {
             // De browser telt een nieuwe regel als één teken, PHP anders als twee
-            $teksten[$sleutel] = str_replace("\r\n", "\n", trim($_POST[$sleutel] ?? ''));
-            controleerTekst($fouten, $sleutel, $teksten[$sleutel], $max, "de tekst bij '$label'");
+            $tekst = str_replace("\r\n", "\n", trim($_POST[$sleutel] ?? ''));
+            $engels = str_replace("\r\n", "\n", trim($_POST["{$sleutel}_en"] ?? ''));
+            controleerTekst($fouten, $sleutel, $tekst, $max, "de tekst bij '$label'");
+            controleerTekst($fouten, "{$sleutel}_en", $engels, $max, "de Engelse tekst bij '$label'", false);
+            $teksten[$sleutel] = ['tekst' => $tekst, 'tekst_en' => $engels];
         }
     }
 
     if (!$fouten) {
         // Alleen een tekst die echt anders is krijgt de naam van deze medewerker
-        $opslaan = $db->prepare('UPDATE teksten SET tekst = ?, gewijzigd_door = ? WHERE sleutel = ? AND BINARY tekst <> ?');
+        $opslaan = $db->prepare(
+            'UPDATE teksten SET tekst = ?, tekst_en = ?, gewijzigd_door = ?
+             WHERE sleutel = ? AND (BINARY tekst <> ? OR BINARY tekst_en <> ?)'
+        );
         $db->beginTransaction();
-        foreach ($teksten as $sleutel => $tekst) {
-            $opslaan->execute([$tekst, $gebruiker['id'], $sleutel, $tekst]);
+        foreach ($teksten as $sleutel => ['tekst' => $tekst, 'tekst_en' => $engels]) {
+            $opslaan->execute([$tekst, $engels, $gebruiker['id'], $sleutel, $tekst, $engels]);
         }
         $db->commit();
 
@@ -73,9 +79,10 @@ require __DIR__ . '/../includes/cms-kop.php';
                 <div class="veld">
                     <label for="<?= $sleutel ?>"><?= e($label) ?></label>
                     <p class="hulp" id="<?= $sleutel ?>-hulp">Hooguit <?= $max ?> tekens.</p>
-                    <textarea id="<?= $sleutel ?>" name="<?= $sleutel ?>" rows="<?= $regels ?>" maxlength="<?= $max ?>" required<?= beschrijving($fouten, $sleutel, true) ?>><?= e($teksten[$sleutel] ?? '') ?></textarea>
+                    <textarea id="<?= $sleutel ?>" name="<?= $sleutel ?>" rows="<?= $regels ?>" maxlength="<?= $max ?>" required<?= beschrijving($fouten, $sleutel, true) ?>><?= e($teksten[$sleutel]['tekst'] ?? '') ?></textarea>
                     <?= foutTekst($fouten, $sleutel) ?>
                 </div>
+                <?= engelsBlok($fouten, [["{$sleutel}_en", "{$sleutel}_en", "$label in het Engels", $teksten[$sleutel]['tekst_en'] ?? '', $max, $regels]]) ?>
             <?php endforeach; ?>
         </fieldset>
     <?php endforeach; ?>

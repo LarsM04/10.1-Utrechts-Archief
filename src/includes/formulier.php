@@ -31,3 +31,18 @@ function foutTekst(array $fouten, string $veld): string
 {
     return isset($fouten[$veld]) ? '<p class="fout" id="' . $veld . '-fout">' . e($fouten[$veld]) . '</p>' : '';
 }
+
+// Een uitklapbaar blok met de Engelse vertaling. Elk veld is [id, naam, label, waarde, maximale lengte, aantal regels].
+// Staat er een fout in, dan is het blok meteen open.
+function engelsBlok(array $fouten, array $velden): string
+{
+    $open = array_intersect(array_column($velden, 0), array_keys($fouten)) ? ' open' : '';
+    $html = '<details class="engels"' . $open . '><summary>Engelse vertaling (mag leeg blijven)</summary>';
+
+    foreach ($velden as [$id, $naam, $label, $waarde, $max, $regels]) {
+        $html .= '<div class="veld"><label for="' . $id . '">' . e($label) . '</label>'
+            . '<textarea lang="en" id="' . $id . '" name="' . $naam . '" rows="' . $regels . '" maxlength="' . $max . '"' . beschrijving($fouten, $id) . '>'
+            . e($waarde) . '</textarea>' . foutTekst($fouten, $id) . '</div>';
+    }
+    return $html . '</details>';
+}

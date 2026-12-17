@@ -2,7 +2,7 @@
 // Een punt toevoegen, aanpassen of verwijderen, met de afbeeldingen erbij
 require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/formulier.php';
-$gebruiker = verplichtIngelogd();
+$gebruiker = verplichtIngelogd($db);
 
 const FILM_LENGTE = 183; // seconden
 const MAX_GROOTTE = 5 * 1024 * 1024; // 5 MB
@@ -27,7 +27,7 @@ function wisUpload(string $bestand): void
 // --- Het punt ophalen ---
 
 $id = (int) ($_GET['id'] ?? 0);
-$punt = ['nummer' => '', 'titel' => '', 'tekst' => '', 'tijd' => '', 'lat' => '', 'lng' => '', 'zichtbaar' => 1];
+$punt = ['nummer' => '', 'titel' => '', 'titel_en' => '', 'tekst' => '', 'tekst_en' => '', 'tijd' => '', 'lat' => '', 'lng' => '', 'zichtbaar' => 1];
 $afbeeldingen = [];
 
 if ($id) {
@@ -43,7 +43,7 @@ if ($id) {
     $afbeeldingen = $vraag->fetchAll();
 }
 
-$nieuw = ['alt' => '', 'bijschrift' => '', 'bron' => ''];
+$nieuw = ['alt' => '', 'alt_en' => '', 'bijschrift' => '', 'bijschrift_en' => '', 'bron' => ''];
 $fouten = [];
 
 // --- Verwijderen ---
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['actie'] ?? '') === 'verwij
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     controleerCsrf();
 
-    foreach (['nummer', 'titel', 'tekst', 'tijd', 'lat', 'lng'] as $veld) {
+    foreach (['nummer', 'titel', 'titel_en', 'tekst', 'tekst_en', 'tijd', 'lat', 'lng'] as $veld) {
         $punt[$veld] = trim($_POST[$veld] ?? '');
     }
     $punt['zichtbaar'] = isset($_POST['zichtbaar']) ? 1 : 0;
@@ -74,16 +74,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $fouten['nummer'] = 'Vul een nummer in zoals 3 of 3a.';
     }
     controleerTekst($fouten, 'titel', $punt['titel'], 100, 'de titel');
+    controleerTekst($fouten, 'titel_en', $punt['titel_en'], 100, 'de Engelse titel', false);
     controleerTekst($fouten, 'tekst', $punt['tekst'], 2000, 'de tekst', false);
+    controleerTekst($fouten, 'tekst_en', $punt['tekst_en'], 2000, 'de Engelse tekst', false);
     controleerGetal($fouten, 'tijd', $punt['tijd'], 0, FILM_LENGTE, 'Vul de tijd in seconden in, van 0 tot ' . FILM_LENGTE . '.');
     controleerGetal($fouten, 'lat', $punt['lat'], 52.05, 52.13, 'De breedtegraad ligt niet in Utrecht. Tik de plek aan op de kaart.');
     controleerGetal($fouten, 'lng', $punt['lng'], 5.05, 5.18, 'De lengtegraad ligt niet in Utrecht. Tik de plek aan op de kaart.');
+
+    // De volgorde van de afbeeldingen is de volgorde waarin ze in het formulier staan
+    $plekken = array_flip(array_keys((array) ($_POST['afbeelding'] ?? [])));
+    usort($afbeeldingen, fn($a, $b) => ($plekken[$a['id']] ?? PHP_INT_MAX) <=> ($plekken[$b['id']] ?? PHP_INT_MAX));
 
     // Afbeeldingen die er al zijn: teksten aanpassen of verwijderen
     foreach ($afbeeldingen as &$afbeelding) {
         $invoer = $_POST['afbeelding'][$afbeelding['id']] ?? [];
         $afbeelding['verwijderen'] = isset($invoer['verwijderen']);
-        foreach (['alt', 'bijschrift', 'bron'] as $veld) {
+        foreach (['alt', 'alt_en', 'bijschrift', 'bijschrift_en', 'bron'] as $veld) {
             $afbeelding[$veld] = trim($invoer[$veld] ?? '');
         }
         if (!$afbeelding['verwijderen']) {
@@ -91,6 +97,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             controleerTekst($fouten, "$voor-alt", $afbeelding['alt'], 255, 'de beschrijving');
             controleerTekst($fouten, "$voor-bijschrift", $afbeelding['bijschrift'], 500, 'het bijschrift');
             controleerTekst($fouten, "$voor-bron", $afbeelding['bron'], 255, 'de bron');
+            controleerTekst($fouten, "$voor-alt_en", $afbeelding['alt_en'], 255, 'de Engelse beschrijving', false);
+            controleerTekst($fouten, "$voor-bijschrift_en", $afbeelding['bijschrift_en'], 500, 'het Engelse bijschrift', false);
         }
     }
     unset($afbeelding);
@@ -99,12 +107,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $upload = $_FILES['bestand'] ?? ['error' => UPLOAD_ERR_NO_FILE];
     $metUpload = $upload['error'] !== UPLOAD_ERR_NO_FILE;
     if ($metUpload) {
-        foreach (['alt', 'bijschrift', 'bron'] as $veld) {
+        foreach (['alt', 'alt_en', 'bijschrift', 'bijschrift_en', 'bron'] as $veld) {
             $nieuw[$veld] = trim($_POST["nieuw-$veld"] ?? '');
         }
         controleerTekst($fouten, 'nieuw-alt', $nieuw['alt'], 255, 'de beschrijving');
         controleerTekst($fouten, 'nieuw-bijschrift', $nieuw['bijschrift'], 500, 'het bijschrift');
         controleerTekst($fouten, 'nieuw-bron', $nieuw['bron'], 255, 'de bron');
+        controleerTekst($fouten, 'nieuw-alt_en', $nieuw['alt_en'], 255, 'de Engelse beschrijving', false);
+        controleerTekst($fouten, 'nieuw-bijschrift_en', $nieuw['bijschrift_en'], 500, 'het Engelse bijschrift', false);
 
         $type = $upload['error'] === UPLOAD_ERR_OK ? (new finfo(FILEINFO_MIME_TYPE))->file($upload['tmp_name']) : '';
         if (in_array($upload['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE]) || $upload['size'] > MAX_GROOTTE) {
@@ -117,26 +127,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$fouten) {
-        $gegevens = [$punt['nummer'], $punt['titel'], $punt['tekst'], $punt['tijd'], $punt['lat'], $punt['lng'], $punt['zichtbaar'], $gebruiker['id']];
+        $gegevens = [$punt['nummer'], $punt['titel'], $punt['titel_en'], $punt['tekst'], $punt['tekst_en'], $punt['tijd'], $punt['lat'], $punt['lng'], $punt['zichtbaar'], $gebruiker['id']];
         $teWissen = [];
 
         $db->beginTransaction();
         if ($id) {
-            $db->prepare('UPDATE punten SET nummer = ?, titel = ?, tekst = ?, tijd = ?, lat = ?, lng = ?, zichtbaar = ?, gewijzigd_door = ? WHERE id = ?')
+            $db->prepare('UPDATE punten SET nummer = ?, titel = ?, titel_en = ?, tekst = ?, tekst_en = ?, tijd = ?, lat = ?, lng = ?, zichtbaar = ?, gewijzigd_door = ? WHERE id = ?')
                 ->execute([...$gegevens, $id]);
         } else {
-            $db->prepare('INSERT INTO punten (nummer, titel, tekst, tijd, lat, lng, zichtbaar, gewijzigd_door) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+            $db->prepare('INSERT INTO punten (nummer, titel, titel_en, tekst, tekst_en, tijd, lat, lng, zichtbaar, gewijzigd_door) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
                 ->execute($gegevens);
             $id = (int) $db->lastInsertId();
         }
 
-        foreach ($afbeeldingen as $afbeelding) {
+        foreach ($afbeeldingen as $plek => $afbeelding) {
             if ($afbeelding['verwijderen']) {
                 $db->prepare('DELETE FROM afbeeldingen WHERE id = ?')->execute([$afbeelding['id']]);
                 $teWissen[] = $afbeelding['bestand'];
             } else {
-                $db->prepare('UPDATE afbeeldingen SET alt = ?, bijschrift = ?, bron = ? WHERE id = ?')
-                    ->execute([$afbeelding['alt'], $afbeelding['bijschrift'], $afbeelding['bron'], $afbeelding['id']]);
+                $db->prepare('UPDATE afbeeldingen SET alt = ?, alt_en = ?, bijschrift = ?, bijschrift_en = ?, bron = ?, volgorde = ? WHERE id = ?')
+                    ->execute([$afbeelding['alt'], $afbeelding['alt_en'], $afbeelding['bijschrift'], $afbeelding['bijschrift_en'], $afbeelding['bron'], $plek + 1, $afbeelding['id']]);
             }
         }
 
@@ -150,9 +160,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $db->rollBack();
                 exit('De afbeelding kon niet worden opgeslagen. Ga terug en probeer het opnieuw.');
             }
-            $db->prepare('INSERT INTO afbeeldingen (punt_id, bestand, alt, bijschrift, bron, volgorde)
-                          SELECT ?, ?, ?, ?, ?, COALESCE(MAX(volgorde), 0) + 1 FROM afbeeldingen WHERE punt_id = ?')
-                ->execute([$id, $bestand, $nieuw['alt'], $nieuw['bijschrift'], $nieuw['bron'], $id]);
+            $db->prepare('INSERT INTO afbeeldingen (punt_id, bestand, alt, alt_en, bijschrift, bijschrift_en, bron, volgorde)
+                          SELECT ?, ?, ?, ?, ?, ?, ?, COALESCE(MAX(volgorde), 0) + 1 FROM afbeeldingen WHERE punt_id = ?')
+                ->execute([$id, $bestand, $nieuw['alt'], $nieuw['alt_en'], $nieuw['bijschrift'], $nieuw['bijschrift_en'], $nieuw['bron'], $id]);
         }
         $db->commit();
 
@@ -207,6 +217,11 @@ require __DIR__ . '/../includes/cms-kop.php';
             <?= foutTekst($fouten, 'tekst') ?>
         </div>
 
+        <?= engelsBlok($fouten, [
+            ['titel_en', 'titel_en', 'Titel in het Engels', $punt['titel_en'], 100, 1],
+            ['tekst_en', 'tekst_en', 'Tekst in het Engels', $punt['tekst_en'], 2000, 7],
+        ]) ?>
+
         <div class="veld veld-kort">
             <label for="tijd">Tijd in de film (seconden)</label>
             <p class="hulp" id="tijd-hulp">Het moment waarop de boot bij het punt is. In de applicatie staat de tijd onder de film: 1:17 is 77 seconden.</p>
@@ -243,6 +258,13 @@ require __DIR__ . '/../includes/cms-kop.php';
             <legend>Afbeelding <?= $nr + 1 ?></legend>
             <img src="../<?= e($afbeelding['bestand']) ?>" alt="" class="voorbeeld">
             <div>
+                <?php if (count($afbeeldingen) > 1): ?>
+                    <div class="volgorde" hidden>
+                        <button type="button" class="knop knop-stil" data-schuif="-1">Eerder tonen</button>
+                        <button type="button" class="knop knop-stil" data-schuif="1">Later tonen</button>
+                        <span role="status"></span>
+                    </div>
+                <?php endif; ?>
                 <div class="veld">
                     <label for="<?= $voor ?>-alt">Beschrijving voor wie de afbeelding niet kan zien</label>
                     <input type="text" id="<?= $voor ?>-alt" name="<?= $naam ?>[alt]" value="<?= e($afbeelding['alt']) ?>" maxlength="255"<?= beschrijving($fouten, "$voor-alt") ?>>
@@ -258,6 +280,10 @@ require __DIR__ . '/../includes/cms-kop.php';
                     <input type="text" id="<?= $voor ?>-bron" name="<?= $naam ?>[bron]" value="<?= e($afbeelding['bron']) ?>" maxlength="255"<?= beschrijving($fouten, "$voor-bron") ?>>
                     <?= foutTekst($fouten, "$voor-bron") ?>
                 </div>
+                <?= engelsBlok($fouten, [
+                    ["$voor-alt_en", $naam . '[alt_en]', 'Beschrijving in het Engels', $afbeelding['alt_en'], 255, 2],
+                    ["$voor-bijschrift_en", $naam . '[bijschrift_en]', 'Bijschrift in het Engels', $afbeelding['bijschrift_en'], 500, 3],
+                ]) ?>
                 <div class="vinkje">
                     <input type="checkbox" id="<?= $voor ?>-weg" name="<?= $naam ?>[verwijderen]"<?= !empty($afbeelding['verwijderen']) ? ' checked' : '' ?>>
                     <label for="<?= $voor ?>-weg">Deze afbeelding verwijderen bij opslaan</label>
@@ -289,6 +315,10 @@ require __DIR__ . '/../includes/cms-kop.php';
             <input type="text" id="nieuw-bron" name="nieuw-bron" value="<?= e($nieuw['bron']) ?>" maxlength="255" placeholder="Het Utrechts Archief, nr. …"<?= beschrijving($fouten, 'nieuw-bron') ?>>
             <?= foutTekst($fouten, 'nieuw-bron') ?>
         </div>
+        <?= engelsBlok($fouten, [
+            ['nieuw-alt_en', 'nieuw-alt_en', 'Beschrijving in het Engels', $nieuw['alt_en'], 255, 2],
+            ['nieuw-bijschrift_en', 'nieuw-bijschrift_en', 'Bijschrift in het Engels', $nieuw['bijschrift_en'], 500, 3],
+        ]) ?>
     </fieldset>
 
     <button type="submit" class="knop">Opslaan</button>

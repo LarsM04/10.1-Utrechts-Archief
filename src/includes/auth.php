@@ -33,14 +33,19 @@ function controleerCsrf(): void
     }
 }
 
-// Stuurt door naar het inlogscherm als niemand is ingelogd
-function verplichtIngelogd(): array
+// Stuurt door naar het inlogscherm als niemand is ingelogd, of als het account is verwijderd
+function verplichtIngelogd(PDO $db): array
 {
-    if (empty($_SESSION['gebruiker'])) {
+    $vraag = $db->prepare('SELECT id, naam FROM gebruikers WHERE id = ?');
+    $vraag->execute([$_SESSION['gebruiker'] ?? 0]);
+    $gebruiker = $vraag->fetch();
+
+    if (!$gebruiker) {
+        unset($_SESSION['gebruiker']);
         header('Location: login.php');
         exit;
     }
-    return $_SESSION['gebruiker'];
+    return $gebruiker;
 }
 
 // Een melding die na het doorsturen één keer op de volgende pagina staat

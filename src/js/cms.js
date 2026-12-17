@@ -1,4 +1,4 @@
-// Het CMS: de plek van een punt kiezen op de kaart, en vragen voor het verwijderen
+// Het CMS: de plek van een punt kiezen op de kaart, afbeeldingen verschuiven en vragen voor het verwijderen
 import { ROUTE } from './route.js';
 
 // Bij foutmeldingen staat de focus meteen op het overzicht ervan
@@ -10,6 +10,33 @@ document.querySelectorAll('[data-bevestig]').forEach((formulier) => {
             gebeurtenis.preventDefault();
         }
     });
+});
+
+// Een afbeelding eerder of later zetten. PHP bewaart de volgorde waarin ze in het formulier staan.
+function verschuif(knop) {
+    const blok = knop.closest('.afbeelding');
+    const stap = Number(knop.dataset.schuif);
+    const buur = stap < 0 ? blok.previousElementSibling : blok.nextElementSibling;
+
+    // De buurman verhuist en niet dit blok, zodat de focus op de knop blijft
+    if (buur?.matches('.afbeelding')) {
+        blok[stap < 0 ? 'after' : 'before'](buur);
+    }
+
+    const blokken = [...document.querySelectorAll('fieldset.afbeelding')];
+    blokken.forEach((element, i) => {
+        element.querySelector('legend').textContent = `Afbeelding ${i + 1}`;
+        element.querySelector('[role="status"]').textContent = '';
+    });
+    blok.querySelector('[role="status"]').textContent =
+        `Staat nu op plek ${blokken.indexOf(blok) + 1} van ${blokken.length}. Klik onderaan op Opslaan om dit te bewaren.`;
+}
+
+document.querySelectorAll('.volgorde').forEach((element) => {
+    element.hidden = false;
+});
+document.querySelectorAll('[data-schuif]').forEach((knop) => {
+    knop.addEventListener('click', () => verschuif(knop));
 });
 
 async function maakPlekKiezer(element) {

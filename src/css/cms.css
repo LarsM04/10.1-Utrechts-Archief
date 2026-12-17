@@ -154,6 +154,18 @@ a {
     background-color: var(--rood-donker);
 }
 
+.knop-stil {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    color: var(--tekst);
+    background-color: var(--grijs-midden);
+}
+
+.knop-stil:hover {
+    color: var(--wit);
+    background-color: var(--tekst);
+}
+
 .knop-gevaar {
     color: var(--rood-donker);
     background-color: var(--wit);
@@ -298,6 +310,37 @@ textarea {
     width: 1.5rem;
     height: 1.5rem;
     accent-color: var(--rood);
+}
+
+/* De Engelse vertaling zit in een uitklapblok, zodat het formulier kort blijft */
+.engels {
+    padding: 0.75rem 1rem;
+    border-radius: 0.4rem;
+    background-color: var(--grijs);
+}
+
+.engels summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.engels .veld {
+    margin-top: 1rem;
+}
+
+.volgorde {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+.volgorde[hidden] {
+    display: none !important;
+}
+
+.los-blok {
+    margin-top: 1.5rem;
 }
 
 .naast-elkaar {

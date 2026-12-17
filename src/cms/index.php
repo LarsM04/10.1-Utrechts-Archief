@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/../includes/auth.php';
-$gebruiker = verplichtIngelogd();
+$gebruiker = verplichtIngelogd($db);
 
 $punten = $db->query(
     'SELECT p.id, p.nummer, p.titel, p.tijd, p.zichtbaar, COUNT(a.id) AS aantal_afbeeldingen
