@@ -84,6 +84,7 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 - De testlijst van school nagelopen: Chrome naast Edge, links, afbeeldingen, laadtijd en de W3-validator (een deel van de pagina's). Security headers toegevoegd in `src/.htaccess`. Bij het testen bleek dat de eerste versie kleine ingebouwde plaatjes blokkeerde; dat is opgelost.
 - Het takenbord bijgewerkt met deadlines.
 - De [demonstratievideo](https://github.com/LarsM04/10.1-Utrechts-Archief/releases/tag/demovideo) gemaakt van 3:41. Hij laat de applicatie, het CMS en mijn keuzes zien. Het CMS is opgenomen op een kopie met een verzonnen medewerker, zodat er geen echte gegevens in beeld komen.
+- In de [offerte](offerte.pdf) SOS Kinderdorpen gekozen als goed doel voor de donatie.
 
 **Review:** alle eisen en de wensen geluid en taalkeuze zijn gebouwd en getest. Het CMS beheert nu ook de teksten, de vertalingen en de medewerkers. Ook de demonstratievideo is klaar.
 
