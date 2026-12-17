@@ -1,0 +1,20 @@
+# Beveiliging via headers. Werkt als de webserver mod_headers heeft en .htaccess toestaat (AllowOverride All).
+<IfModule mod_headers.c>
+    # Alleen bestanden van de eigen server, dus ingevoegde scripts werken niet
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    # De browser raadt niet zelf wat voor bestand iets is
+    Header always set X-Content-Type-Options "nosniff"
+    # Andere websites kunnen de applicatie niet in een frame zetten
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Alleen met https: de browser blijft een jaar lang https gebruiken
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+# Geen lijst met bestanden laten zien
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>

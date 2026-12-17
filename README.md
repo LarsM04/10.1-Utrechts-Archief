@@ -78,6 +78,7 @@ database/
   tabellen.sql    de database met de tabellen, de punten van het archief en de vaste teksten
   maak-gebruiker.php  maakt een medewerker aan die in het CMS mag
 src/              de broncode
+  .htaccess       de security headers voor de webserver
   index.html      de startpagina van de webapplicatie
   css/style.css   de opmaak
   css/cms.css     de opmaak van het CMS
@@ -111,6 +112,8 @@ De code houd ik simpel en overzichtelijk. HTML, CSS en JavaScript staan in apart
 4. Maak in MySQL een gebruiker die alleen SELECT, INSERT, UPDATE en DELETE mag op `oudegracht`. Kopieer `src/includes/config.voorbeeld.php` naar `config.php` en vul daar de gegevens van die gebruiker in.
 5. Maak een account voor het CMS: `php database/maak-gebruiker.php "Naam" email wachtwoord` (in Docker: `docker exec fpm php /var/www/html/10.1-Utrechts-Archief/database/maak-gebruiker.php ...`).
 6. Open `http://localhost/10.1-Utrechts-Archief/src/` voor de applicatie en `http://localhost/10.1-Utrechts-Archief/src/cms/` voor het CMS. Dubbelklikken op `index.html` werkt niet, omdat de punten uit de database komen.
+
+Op een echte server moet Apache `mod_headers` hebben en `.htaccess` toestaan (`AllowOverride All`), anders werken de security headers niet.
 
 De test van de vaarroute draai je met `node src/js/route.test.js`. De applicatie zelf gebruikt geen Node.js.
 
