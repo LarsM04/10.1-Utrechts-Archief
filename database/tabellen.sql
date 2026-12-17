@@ -1,4 +1,4 @@
--- Database van Ontmoet de Oudegracht: de tabellen en de punten van het archief.
+-- Database van Ontmoet de Oudegracht: de tabellen, de punten van het archief en de vaste teksten.
 -- Opnieuw aanmaken: importeer dit bestand in phpMyAdmin of met de mysql-client.
 -- Een gebruiker voor het CMS maak je daarna met database/maak-gebruiker.php.
 
@@ -39,6 +39,14 @@ CREATE TABLE afbeeldingen (
     FOREIGN KEY (punt_id) REFERENCES punten (id) ON DELETE CASCADE
 );
 
+CREATE TABLE teksten (
+    sleutel VARCHAR(50) PRIMARY KEY,     -- zoals start_titel, dezelfde naam als data-tekst in index.html
+    tekst TEXT NOT NULL,
+    gewijzigd_door INT UNSIGNED NULL,
+    gewijzigd_op TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (gewijzigd_door) REFERENCES gebruikers (id) ON DELETE SET NULL
+);
+
 -- De punten en afbeeldingen uit het bronmateriaal van Het Utrechts Archief
 
 INSERT INTO punten (id, nummer, titel, tekst, tijd, lat, lng) VALUES
@@ -69,3 +77,12 @@ INSERT INTO afbeeldingen (punt_id, bestand, alt, bijschrift, bron, volgorde) VAL
     (8, 'media/punten/83650.jpg', 'Boog van de brug boven het water, in zwart-wit', 'Gezicht op de westzijde van de Stadhuisbrug over de Oudegracht, uit het zuidwesten.', 'Het Utrechts Archief, nr. 83650 (Fotodienst GAU)', 1),
     (8, 'media/punten/119657.jpg', 'Werf langs het water met bomen in herfstkleuren', 'Gezicht op de werf langs de Oudegracht, tussen de Bezembrug (achtergrond) en de Stadhuisbrug.', 'Het Utrechts Archief, nr. 119657 (W.M.P.A. en M.L. Bakx)', 2),
     (8, 'media/punten/856849.jpg', 'Terras met parasols op de werf onder een grote boom', 'Gezicht op het terras aan de Oudegracht ter hoogte van de Stadhuisbrug.', 'Het Utrechts Archief, nr. 856849 (J.M. Vermeulen)', 3);
+
+-- De teksten van het startscherm en het colofon, aan te passen in het CMS
+
+INSERT INTO teksten (sleutel, tekst) VALUES
+    ('start_titel', 'Vaar mee over de Oudegracht van 1929'),
+    ('start_tekst', 'Tussen de Gaardbrug en de Bezembrug ligt een bijzonder stuk van de Utrechtse Oudegracht. Je vindt er historische bruggen, oude handelshuizen, werfkelders en sporen van het middeleeuwse handelsleven. Een aantal plekken worden tijdens het boottochtje uitgelicht.'),
+    ('colofon_archief', 'Het Utrechts Archief is het geheugen van de stad en de provincie Utrecht. Het bewaart documenten, foto''s, kaarten en films over de geschiedenis van Utrecht, voor iedereen. Bezoekadres: Hamburgerstraat 28, Utrecht.'),
+    ('colofon_applicatie', 'Deze applicatie hoort bij de tentoonstelling Ontmoet de Oudegracht. In 2027 bestaat de Oudegracht 900 jaar. De film uit 1929 is gemaakt door Polygoon. De film, de teksten en de afbeeldingen komen van Het Utrechts Archief. De film is stil, het geluid van het water is later toegevoegd. De vormen op de kaart zijn van OpenStreetMap (openstreetmap.org/copyright).'),
+    ('colofon_maker', 'Lars (LarsM.dev), student Webdevelopment aan het Grafisch Lyceum Utrecht.');

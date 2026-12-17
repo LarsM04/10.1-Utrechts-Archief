@@ -23,6 +23,7 @@ $melding = pakMelding();
             <nav aria-label="Menu">
                 <ul>
                     <li><a href="index.php">Punten</a></li>
+                    <li><a href="teksten.php">Teksten</a></li>
                     <li><a href="../" target="_blank">Applicatie bekijken<span class="verborgen"> (opent in een nieuw tabblad)</span></a></li>
                     <li>
                         <form action="uitloggen.php" method="post">

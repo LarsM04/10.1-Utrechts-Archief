@@ -1,24 +1,13 @@
 <?php
 // Een punt toevoegen, aanpassen of verwijderen, met de afbeeldingen erbij
 require __DIR__ . '/../includes/auth.php';
+require __DIR__ . '/../includes/formulier.php';
 $gebruiker = verplichtIngelogd();
 
 const FILM_LENGTE = 183; // seconden
 const MAX_GROOTTE = 5 * 1024 * 1024; // 5 MB
 const TYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
 const UPLOAD_MAP = 'uploads/'; // vanaf de map src
-
-function controleerTekst(array &$fouten, string $veld, string $waarde, int $max, string $naam, bool $verplicht = true): void
-{
-    if ($verplicht && $waarde === '') {
-        $fouten[$veld] = "Vul $naam in.";
-    } elseif (!mb_check_encoding($waarde, 'UTF-8')) {
-        // Anders weigert MySQL de tekst en krijgt de medewerker een databasefout
-        $fouten[$veld] = ucfirst($naam) . ' bevat tekens die niet kunnen worden opgeslagen.';
-    } elseif (mb_strlen($waarde) > $max) {
-        $fouten[$veld] = ucfirst($naam) . " mag hooguit $max tekens lang zijn.";
-    }
-}
 
 function controleerGetal(array &$fouten, string $veld, string $waarde, float $min, float $max, string $melding): void
 {
@@ -33,25 +22,6 @@ function wisUpload(string $bestand): void
     if (str_starts_with($bestand, UPLOAD_MAP)) {
         @unlink(__DIR__ . '/../' . $bestand);
     }
-}
-
-// Koppelt een veld aan de hulptekst en de foutmelding, zodat een screenreader ze voorleest
-function beschrijving(array $fouten, string $veld, bool $metHulp = false): string
-{
-    $ids = [];
-    if ($metHulp) {
-        $ids[] = "$veld-hulp";
-    }
-    if (isset($fouten[$veld])) {
-        $ids[] = "$veld-fout";
-    }
-    $html = $ids ? ' aria-describedby="' . implode(' ', $ids) . '"' : '';
-    return $html . (isset($fouten[$veld]) ? ' aria-invalid="true"' : '');
-}
-
-function foutTekst(array $fouten, string $veld): string
-{
-    return isset($fouten[$veld]) ? '<p class="fout" id="' . $veld . '-fout">' . e($fouten[$veld]) . '</p>' : '';
 }
 
 // --- Het punt ophalen ---
