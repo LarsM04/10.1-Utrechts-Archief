@@ -85,9 +85,10 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 - Het takenbord bijgewerkt met deadlines.
 - De [demonstratievideo](https://github.com/LarsM04/10.1-Utrechts-Archief/releases/tag/demovideo) gemaakt van 3:41. Hij laat de applicatie, het CMS en mijn keuzes zien. Het CMS is opgenomen op een kopie met een verzonnen medewerker, zodat er geen echte gegevens in beeld komen.
 - In de [offerte](offerte.pdf) SOS Kinderdorpen gekozen als goed doel voor de donatie.
+- De repository geordend: de README begint met een overzicht van alle onderdelen, de installatie en de handleiding van het CMS hebben een eigen pagina en de Word-bestanden staan in een aparte map.
 
 **Review:** alle eisen en de wensen geluid en taalkeuze zijn gebouwd en getest. Het CMS beheert nu ook de teksten, de vertalingen en de medewerkers. Ook de demonstratievideo is klaar.
 
 **Retrospective:** twee keer paste er na een nieuwe knop iets niet meer op een kleiner scherm: eerst de tijdlijn, daarna de kop. Volgende keer kijk ik meteen na het toevoegen van een knop naar alle schermformaten.
 
-**Volgende keer:** alles inleveren.
+De opdracht is ingeleverd.
