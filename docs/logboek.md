@@ -80,7 +80,7 @@ Dit is de sprint van dinsdag 24 november. Die dag kon ik niet werken, daarom haa
 - In de README het team, de rollen en een korte uitleg van het CMS gezet.
 - De applicatie kan nu ook in het Engels, een wens van de opdrachtgever. De vertaling van de punten, afbeeldingen en vaste teksten staat in de database en is aan te passen in het CMS.
 - Het CMS uitgebreid: afbeeldingen in een andere volgorde zetten, medewerkers toevoegen en verwijderen en je eigen wachtwoord veranderen. Na vijf foute wachtwoorden moet je een kwartier wachten.
-- Deze onderdelen getest op een kopie met een eigen database. Door de taalknop paste de kop niet meer op kleine schermen. Dat heb ik opgelost met een compactere kop.
+- Deze onderdelen getest op een kopie met een eigen database. Door de taalknop paste de kop niet meer op kleine schermen. Dat heb ik opgelost met een compactere kop. Ook het verwijderen van een medewerker getest: de punten die diegene aanpaste blijven bewaard.
 - De testlijst van school nagelopen: Chrome naast Edge, links, afbeeldingen, laadtijd en de W3-validator (een deel van de pagina's). Security headers toegevoegd in `src/.htaccess`. Bij het testen bleek dat de eerste versie kleine ingebouwde plaatjes blokkeerde; dat is opgelost.
 - Het takenbord bijgewerkt met deadlines.
 

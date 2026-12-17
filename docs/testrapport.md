@@ -173,7 +173,8 @@ Dit heb ik getest op een kopie met een eigen database, zodat de echte gegevens n
 | Inloggen na een kwartier (tijd in de database verzet) | Inloggen werkt weer | Goed |
 | Medewerker toevoegen: leeg formulier en een dubbel e-mailadres | Duidelijke foutmeldingen, er wordt niets opgeslagen | Goed |
 | Medewerker toevoegen en daarmee inloggen | Werkt | Goed |
-| Medewerker verwijderen | Er komt eerst een vraag; bij annuleren gebeurt niets. Bij jezelf staat geen knop | Goed, het echt verwijderen is nog niet getest |
+| Medewerker verwijderen | Er komt eerst een vraag; bij annuleren gebeurt niets. Daarna kan de medewerker niet meer inloggen en stopt een open sessie meteen. De punten die de medewerker aanpaste blijven staan | Goed |
+| Jezelf verwijderen | Er staat geen knop, en ook de server weigert het | Goed |
 | Eigen wachtwoord veranderen | Alleen met het juiste huidige wachtwoord; het oude werkt daarna niet meer | Goed |
 | Ingelogd blijven met een account dat niet meer bestaat | Terug naar de inlogpagina | Goed |
 | Formulieren zonder CSRF-token | Geweigerd met foutcode 400 | Goed |
